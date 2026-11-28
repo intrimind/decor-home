@@ -36,6 +36,7 @@ function normalizeProduct(product: Product): Product {
     dimensions: product.dimensions || '',
     material: product.material || '',
     description: product.description || '',
+    hidden: Boolean(product.hidden),
     images: (product.images || []).map((img) => normalizeAssetUrl(img)).filter(Boolean),
   };
 }
@@ -100,6 +101,12 @@ interface LookbookRow {
 }
 
 function rowToProduct(row: ProductRow): Product {
+  const rawBadge = String(row.badge || 'aucun');
+  const isHidden = rawBadge === 'hidden' || rawBadge.startsWith('hidden:');
+  const cleanBadge = (
+    isHidden ? rawBadge.replace(/^hidden:?/, '') || 'aucun' : rawBadge
+  ) as BadgeType;
+
   return normalizeProduct({
     id: row.id,
     title: row.title || '',
@@ -109,8 +116,9 @@ function rowToProduct(row: ProductRow): Product {
     dimensions: row.dimensions || '',
     material: row.material || '',
     description: row.description || '',
-    badge: (row.badge as BadgeType) || 'aucun',
+    badge: cleanBadge,
     inStock: row.in_stock ?? true,
+    hidden: isHidden,
     reference: row.reference || '',
     images: Array.isArray(row.images) ? row.images : [],
     instagramReelUrl: row.instagram_reel_url || '',
@@ -124,6 +132,7 @@ function rowToProduct(row: ProductRow): Product {
 function productToRow(product: Product): ProductRow {
   const n = normalizeProduct(product);
   const now = new Date().toISOString();
+  const cleanBadge = n.badge || 'aucun';
   return {
     id: n.id,
     title: n.title,
@@ -133,7 +142,7 @@ function productToRow(product: Product): ProductRow {
     dimensions: n.dimensions || '',
     material: n.material || '',
     description: n.description || '',
-    badge: n.badge || 'aucun',
+    badge: n.hidden ? `hidden:${cleanBadge}` : cleanBadge,
     in_stock: n.inStock ?? true,
     reference: n.reference || '',
     images: n.images || [],

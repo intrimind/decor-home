@@ -108,6 +108,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Search filter inside admin products table
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('tous');
+  const [statusFilter, setStatusFilter] = useState<'tous' | 'in-stock' | 'on-order' | 'hidden'>('tous');
 
   // Product Editing / Adding State
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -125,6 +126,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     description: '',
     badge: 'aucun',
     inStock: true,
+    hidden: false,
     reference: '',
     images: [],
     instagramReelUrl: '',
@@ -403,6 +405,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       description: '',
       badge: 'nouveaute',
       inStock: true,
+      hidden: false,
       reference: '',
       images: [],
       instagramReelUrl: '',
@@ -418,6 +421,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     setIsAddingNew(false);
     setProductForm({
       ...prod,
+      hidden: Boolean(prod.hidden),
       price: prod.price > 0 ? prod.price : undefined,
       images: prod.images ? [...prod.images] : []
     });
@@ -555,6 +559,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         description: (productForm.description || '').trim(),
         badge: (productForm.badge as BadgeType) || 'aucun',
         inStock: productForm.inStock ?? true,
+        hidden: Boolean(productForm.hidden),
         reference: (productForm.reference || '').trim(),
         images: productForm.images && productForm.images.length > 0 
           ? productForm.images 
@@ -575,8 +580,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       if (!editingProduct) {
         setSearchQuery('');
         setCategoryFilter('tous');
-      } else if (categoryFilter !== 'tous' && categoryFilter !== finalProduct.category) {
-        setCategoryFilter('tous');
+        setStatusFilter('tous');
+      } else {
+        if (categoryFilter !== 'tous' && categoryFilter !== finalProduct.category) {
+          setCategoryFilter('tous');
+        }
+        setStatusFilter('tous');
       }
       savedProductListScrollRef.current = null;
       setTargetScrollProductId(finalProduct.id);
@@ -604,16 +613,30 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
   };
 
-  // Toggle inStock directly in table
-  const handleToggleStock = async (prod: Product) => {
+  // Change visibility / stock status directly in table
+  const handleChangeProductStatus = async (
+    prod: Product,
+    nextStatus: 'in-stock' | 'on-order' | 'hidden'
+  ) => {
     try {
-      const updated = { ...prod, inStock: !prod.inStock, updatedAt: new Date().toISOString() };
+      const updated: Product = {
+        ...prod,
+        inStock: nextStatus === 'in-stock',
+        hidden: nextStatus === 'hidden',
+        updatedAt: new Date().toISOString(),
+      };
       await saveProductToSupabase(updated);
-      showNotification(updated.inStock ? 'Pièce marquée En Stock' : 'Pièce marquée Sur Commande');
+      const label =
+        nextStatus === 'in-stock'
+          ? 'Pièce marquée En Stock (visible sur le site)'
+          : nextStatus === 'on-order'
+          ? 'Pièce marquée Sur Commande (visible sur le site)'
+          : 'Pièce masquée aux visiteurs (conservée dans l’admin)';
+      showNotification(label);
       onRefreshData();
     } catch (err) {
       console.error(err);
-      showNotification(getSaveErrorMessage(err, 'Erreur mise à jour stock'), 'error');
+      showNotification(getSaveErrorMessage(err, 'Erreur mise à jour statut'), 'error');
     }
   };
 
@@ -874,12 +897,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const filteredProducts = products
     .filter(item => {
       const matchesCat = categoryFilter === 'tous' || item.category === categoryFilter;
+      const matchesStatus =
+        statusFilter === 'tous' ||
+        (statusFilter === 'hidden' && Boolean(item.hidden)) ||
+        (statusFilter === 'in-stock' && !item.hidden && item.inStock) ||
+        (statusFilter === 'on-order' && !item.hidden && !item.inStock);
       const q = searchQuery.toLowerCase().trim();
       const matchesQuery = !q || 
         item.title.toLowerCase().includes(q) || 
         (item.reference || '').toLowerCase().includes(q) ||
         (item.material || '').toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
+      return matchesCat && matchesStatus && matchesQuery;
     })
     .sort((a, b) => {
       const timeA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
@@ -887,8 +915,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       return timeB - timeA;
     });
 
-  const inStockCount = products.filter(p => p.inStock).length;
-  const outOfStockCount = products.length - inStockCount;
+  const inStockCount = products.filter(p => !p.hidden && p.inStock).length;
+  const hiddenCount = products.filter(p => p.hidden).length;
+  const outOfStockCount = products.filter(p => !p.hidden && !p.inStock).length;
 
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#1C1917] flex flex-col font-sans">
@@ -1074,7 +1103,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <div className="font-serif text-3xl font-bold text-emerald-700">
                   {inStockCount}
                 </div>
-                <span className="text-[11px] text-[#78716C]">En stock au showroom ({outOfStockCount} sur commande)</span>
+                <span className="text-[11px] text-[#78716C]">
+                  En stock ({outOfStockCount} sur commande · {hiddenCount} masqué{hiddenCount > 1 ? 's' : ''})
+                </span>
               </div>
 
               <div className="bg-white p-5 rounded-xl border border-[#E8E2D8] shadow-xs">
@@ -1198,18 +1229,34 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         />
                       </div>
 
-                      <div className="flex items-center gap-2 w-full sm:w-auto">
-                        <span className="text-xs text-[#78716C] whitespace-nowrap">Catégorie :</span>
-                        <select
-                          value={categoryFilter}
-                          onChange={(e) => setCategoryFilter(e.target.value)}
-                          className="text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
-                        >
-                          <option value="tous">Toutes les catégories</option>
-                          {CATEGORIES.filter(c => c.id !== 'tous').map(cat => (
-                            <option key={cat.id} value={cat.id}>{cat.label}</option>
-                          ))}
-                        </select>
+                      <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-[#78716C] whitespace-nowrap">Statut :</span>
+                          <select
+                            value={statusFilter}
+                            onChange={(e) => setStatusFilter(e.target.value as 'tous' | 'in-stock' | 'on-order' | 'hidden')}
+                            className="text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
+                          >
+                            <option value="tous">Tous les statuts</option>
+                            <option value="in-stock">✓ En stock</option>
+                            <option value="on-order">⏳ Sur commande</option>
+                            <option value="hidden">Masqués ({hiddenCount})</option>
+                          </select>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-[#78716C] whitespace-nowrap">Catégorie :</span>
+                          <select
+                            value={categoryFilter}
+                            onChange={(e) => setCategoryFilter(e.target.value)}
+                            className="text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
+                          >
+                            <option value="tous">Toutes les catégories</option>
+                            {CATEGORIES.filter(c => c.id !== 'tous').map(cat => (
+                              <option key={cat.id} value={cat.id}>{cat.label}</option>
+                            ))}
+                          </select>
+                        </div>
                       </div>
                     </div>
 
@@ -1235,13 +1282,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                 </td>
                               </tr>
                             ) : (
-                              filteredProducts.map((item) => (
+                              filteredProducts.map((item) => {
+                                const currentStatus: 'in-stock' | 'on-order' | 'hidden' = item.hidden
+                                  ? 'hidden'
+                                  : item.inStock
+                                  ? 'in-stock'
+                                  : 'on-order';
+
+                                return (
                                 <tr
                                   key={item.id}
                                   id={`admin-product-row-${item.id}`}
                                   className={`scroll-mt-24 transition-colors duration-500 ${
                                     highlightedProductId === item.id
                                       ? 'bg-[#FAF2E8] ring-2 ring-inset ring-[#9C5432]/40'
+                                      : item.hidden
+                                      ? 'bg-[#FAF8F5]/60 opacity-75 hover:opacity-100'
                                       : 'hover:bg-[#FAF8F5]/80'
                                   }`}
                                 >
@@ -1264,7 +1320,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     <div className="font-semibold text-[#1C1917] max-w-xs truncate">
                                       {item.title}
                                     </div>
-                                    <div className="flex items-center gap-2 mt-0.5">
+                                    <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                                       {item.reference ? (
                                         <span className="text-[11px] font-mono text-[#78716C]">
                                           {item.reference}
@@ -1277,6 +1333,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                       {item.badge && item.badge !== 'aucun' && (
                                         <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.2 bg-[#FAF8F5] border border-[#D6CEBE] text-[#9C5432] rounded font-semibold">
                                           {item.badge}
+                                        </span>
+                                      )}
+                                      {item.hidden && (
+                                        <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.2 bg-stone-200 text-stone-700 rounded font-semibold">
+                                          Caché sur le site
                                         </span>
                                       )}
                                     </div>
@@ -1292,17 +1353,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     )}
                                   </td>
                                   <td className="py-3 px-4">
-                                    <button
-                                      onClick={() => handleToggleStock(item)}
-                                      className={`px-2.5 py-1 text-[11px] rounded font-medium border transition-colors cursor-pointer ${
-                                        item.inStock
+                                    <select
+                                      value={currentStatus}
+                                      onChange={(e) =>
+                                        handleChangeProductStatus(
+                                          item,
+                                          e.target.value as 'in-stock' | 'on-order' | 'hidden'
+                                        )
+                                      }
+                                      className={`px-2.5 py-1.5 text-[11px] rounded-md font-semibold border transition-colors cursor-pointer focus:outline-none ${
+                                        currentStatus === 'in-stock'
                                           ? 'text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
-                                          : 'text-amber-700 bg-amber-50 border-amber-200 hover:bg-amber-100'
+                                          : currentStatus === 'on-order'
+                                          ? 'text-amber-700 bg-amber-50 border-amber-200 hover:bg-amber-100'
+                                          : 'text-stone-700 bg-stone-100 border-stone-300 hover:bg-stone-200'
                                       }`}
-                                      title="Cliquer pour basculer la disponibilité"
+                                      title="Changer la disponibilité ou masquer l'article"
                                     >
-                                      {item.inStock ? '✓ En Stock' : '⏳ Sur Commande'}
-                                    </button>
+                                      <option value="in-stock">✓ En Stock</option>
+                                      <option value="on-order">⏳ Sur Commande</option>
+                                      <option value="hidden">Masqué</option>
+                                    </select>
                                   </td>
                                   <td className="py-3 px-4 text-right">
                                     <div className="inline-flex items-center gap-2">
@@ -1324,7 +1395,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     </div>
                                   </td>
                                 </tr>
-                              ))
+                                );
+                              })
                             )}
                           </tbody>
                         </table>
@@ -1661,17 +1733,56 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           />
                         </div>
 
-                        <div className="sm:col-span-2 flex items-center gap-3 p-4 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8]">
-                          <input
-                            type="checkbox"
-                            id="stockCheckbox"
-                            checked={productForm.inStock ?? true}
-                            onChange={(e) => setProductForm({ ...productForm, inStock: e.target.checked })}
-                            className="w-4 h-4 text-[#9C5432] rounded focus:ring-0 cursor-pointer"
-                          />
-                          <label htmlFor="stockCheckbox" className="text-xs font-semibold text-[#1C1917] cursor-pointer">
-                            Pièce disponible immédiatement en boutique à Béjaïa (décocher pour afficher "Sur commande")
+                        <div className="sm:col-span-2 space-y-2.5 p-4 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8]">
+                          <label className="text-xs font-semibold text-[#1C1917] uppercase tracking-wider block">
+                            Disponibilité & Visibilité au Showroom
                           </label>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => setProductForm({ ...productForm, inStock: true, hidden: false })}
+                              className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
+                                !productForm.hidden && (productForm.inStock ?? true)
+                                  ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500'
+                                  : 'bg-white border-[#E8E2D8] text-[#57534E] hover:border-[#D6CEBE]'
+                              }`}
+                            >
+                              <div className="text-xs font-bold">✓ En Stock</div>
+                              <div className="text-[11px] opacity-80 mt-0.5">
+                                Visible sur le site · Disponible en boutique
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setProductForm({ ...productForm, inStock: false, hidden: false })}
+                              className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
+                                !productForm.hidden && productForm.inStock === false
+                                  ? 'bg-amber-50 border-amber-500 text-amber-900 ring-1 ring-amber-500'
+                                  : 'bg-white border-[#E8E2D8] text-[#57534E] hover:border-[#D6CEBE]'
+                              }`}
+                            >
+                              <div className="text-xs font-bold">⏳ Sur Commande</div>
+                              <div className="text-[11px] opacity-80 mt-0.5">
+                                Visible sur le site · Commandable sur demande
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setProductForm({ ...productForm, inStock: false, hidden: true })}
+                              className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
+                                productForm.hidden
+                                  ? 'bg-stone-200/80 border-stone-600 text-stone-900 ring-1 ring-stone-600'
+                                  : 'bg-white border-[#E8E2D8] text-[#57534E] hover:border-[#D6CEBE]'
+                              }`}
+                            >
+                              <div className="text-xs font-bold">Masqué aux Visiteurs</div>
+                              <div className="text-[11px] opacity-80 mt-0.5">
+                                Caché du site · Fiche conservée ici
+                              </div>
+                            </button>
+                          </div>
                         </div>
 
                       </div>

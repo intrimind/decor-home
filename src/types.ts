@@ -21,6 +21,7 @@ export interface Product {
   description: string;
   badge: BadgeType;
   inStock: boolean;
+  hidden?: boolean;
   reference: string; // e.g. "DH-LUM-01"
   images: string[];
   instagramReelUrl?: string;

@@ -99,8 +99,9 @@ export default function App() {
         const ref = hash.replace('#produit-', '');
         const found = products.find(
           (p) =>
-            (p.reference && p.reference.toLowerCase() === ref.toLowerCase()) ||
-            p.id.toLowerCase() === ref.toLowerCase()
+            !p.hidden &&
+            ((p.reference && p.reference.toLowerCase() === ref.toLowerCase()) ||
+              p.id.toLowerCase() === ref.toLowerCase())
         );
         if (found) {
           setSelectedProduct(found);
@@ -180,6 +181,9 @@ export default function App() {
     );
   }
 
+  // Only non-hidden products are shown on the public showroom
+  const visibleProducts = products.filter((p) => !p.hidden);
+
   // IF PUBLIC SHOWROOM: Pure Visitor Showcase without any visible admin buttons
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1C1917] flex flex-col overflow-x-hidden selection:bg-[#EAD8C3] selection:text-[#1C1917]">
@@ -199,7 +203,7 @@ export default function App() {
 
         {/* Dynamic Catalog & Filters */}
         <Catalog
-          products={products}
+          products={visibleProducts}
           settings={settings}
           onSelectProduct={(product) => setSelectedProduct(product)}
         />
@@ -207,7 +211,7 @@ export default function App() {
         {/* Lookbook & Interactive "Shop the Look" Section */}
         <LookbookSection
           scenes={lookbooks}
-          products={products}
+          products={visibleProducts}
           onSelectProduct={(product) => setSelectedProduct(product)}
         />
 
@@ -232,7 +236,7 @@ export default function App() {
       {/* Product Detail Modal (PDP) */}
       <ProductModal
         product={selectedProduct}
-        allProducts={products}
+        allProducts={visibleProducts}
         settings={settings}
         onClose={() => setSelectedProduct(null)}
         onSelectProduct={(p) => setSelectedProduct(p)}
