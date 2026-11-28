@@ -65,6 +65,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 }) => {
   // Authentication State (Supabase Auth)
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [currentUserEmail, setCurrentUserEmail] = useState<string>('');
   const [adminEmail, setAdminEmail] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -231,6 +232,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     getAdminSession().then(async (session) => {
       if (session) {
         setIsAuthenticated(true);
+        setCurrentUserEmail(session.user?.email || '');
         try {
           const seeded = await ensureInitialSeedOnAdminLogin();
           if (seeded) onRefreshData();
@@ -242,6 +244,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
     const unsub = onAdminAuthChange((session, event) => {
       setIsAuthenticated(Boolean(session));
+      setCurrentUserEmail(session?.user?.email || '');
       if (event === 'PASSWORD_RECOVERY') {
         setActiveTab('reset');
         setPasswordFeedback({
@@ -353,7 +356,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const handleLogout = async () => {
     await signOutAdmin();
     setIsAuthenticated(false);
+    setCurrentUserEmail('');
+    setAdminEmail('');
     setAdminPassword('');
+    setAuthError(null);
+    setResetEmailSent(null);
+    setIsAddingNew(false);
+    setEditingProduct(null);
+    setIsAddingLookbook(false);
+    setEditingLookbook(null);
+    setActiveTab('products');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const showNotification = (message: string, type: 'success' | 'error' = 'success') => {
@@ -915,11 +928,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             {isAuthenticated && (
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#D6CEBE] hover:text-white hover:bg-[#292524] rounded-md transition-colors cursor-pointer"
-                title="Verrouiller la session"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#FAF8F5] bg-[#292524]/80 hover:bg-[#9C5432] border border-[#44403C] rounded-md transition-colors cursor-pointer"
+                title="Se déconnecter et changer d'utilisateur"
               >
-                <LogOut className="w-3.5 h-3.5 text-[#A8A29E]" />
-                <span className="hidden sm:inline">Déconnexion</span>
+                <LogOut className="w-3.5 h-3.5 text-[#C87D55]" />
+                <span>Déconnexion</span>
               </button>
             )}
           </div>
@@ -2481,8 +2494,28 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     Sécurité & Maintenance du Catalogue
                   </h2>
                   <p className="text-xs text-[#78716C] mt-1">
-                    Modifiez votre mot de passe administrateur ou gérez la restauration des données.
+                    Gérez votre session active, modifiez votre mot de passe ou restaurez les données.
                   </p>
+                </div>
+
+                {/* Active Session / Switch User Card */}
+                <div className="p-5 rounded-xl border border-[#E8E2D8] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#9C5432]">
+                      Compte actuellement connecté
+                    </span>
+                    <p className="text-sm font-semibold text-[#1C1917] font-mono">
+                      {currentUserEmail || 'Administrateur connecté'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FAF8F5] hover:bg-[#1C1917] hover:text-white text-[#1C1917] border border-[#D6CEBE] text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Se déconnecter / Changer d'utilisateur</span>
+                  </button>
                 </div>
 
                 {/* Change Admin Password Card */}
