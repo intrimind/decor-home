@@ -448,12 +448,25 @@ export async function ensureInitialSeedOnAdminLogin(): Promise<boolean> {
 }
 
 // Authentication Helpers
-export async function signInAdmin(email: string, password: string): Promise<Session> {
+const ADMIN_USERNAME_ALIASES: Record<string, string> = {
+  decor_home_terki: 'decor_home_terki@gmail.com',
+};
+
+export function resolveAdminLoginEmail(identifier: string): string {
+  const cleaned = identifier.trim().toLowerCase();
+  if (ADMIN_USERNAME_ALIASES[cleaned]) {
+    return ADMIN_USERNAME_ALIASES[cleaned];
+  }
+  return identifier.trim();
+}
+
+export async function signInAdmin(identifier: string, password: string): Promise<Session> {
   if (!supabase) {
     throw new Error('SUPABASE_NOT_CONFIGURED');
   }
+  const email = resolveAdminLoginEmail(identifier);
   const { data, error } = await supabase.auth.signInWithPassword({
-    email: email.trim(),
+    email,
     password,
   });
   if (error || !data.session) {
@@ -497,13 +510,14 @@ export async function updateAdminPassword(newPassword: string): Promise<void> {
   }
 }
 
-export async function sendAdminPasswordReset(email: string): Promise<void> {
+export async function sendAdminPasswordReset(identifier: string): Promise<void> {
   if (!supabase) {
     throw new Error('SUPABASE_NOT_CONFIGURED');
   }
+  const email = resolveAdminLoginEmail(identifier);
   const redirectTo =
     typeof window !== 'undefined' ? `${window.location.origin}/?admin=1` : undefined;
-  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo,
   });
   if (error) {

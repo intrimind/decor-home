@@ -43,7 +43,8 @@ import {
   onAdminAuthChange,
   ensureInitialSeedOnAdminLogin,
   updateAdminPassword,
-  sendAdminPasswordReset
+  sendAdminPasswordReset,
+  resolveAdminLoginEmail
 } from '../supabase';
 import { processImageFile } from '../utils/imageUtils';
 
@@ -273,7 +274,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       if (msg.includes('SUPABASE_NOT_CONFIGURED')) {
         setAuthError('Supabase non configuré : vérifiez les variables d’environnement.');
       } else {
-        setAuthError('Email ou mot de passe incorrect.');
+        setAuthError('Nom d’utilisateur ou mot de passe incorrect.');
       }
     } finally {
       setIsLoggingIn(false);
@@ -283,21 +284,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Handle Forgot Password (send Supabase reset email)
   const handleForgotPassword = async () => {
     if (!adminEmail.trim()) {
-      setAuthError("Saisissez d'abord votre email administrateur ci-dessus.");
+      setAuthError("Saisissez d'abord votre nom d'utilisateur ou email ci-dessus.");
       return;
     }
     setIsSendingReset(true);
     setAuthError(null);
     setResetEmailSent(null);
     try {
+      const targetEmail = resolveAdminLoginEmail(adminEmail);
       await sendAdminPasswordReset(adminEmail);
-      setResetEmailSent(`Un lien de réinitialisation vient d'être envoyé à ${adminEmail.trim()}.`);
+      setResetEmailSent(`Un lien de réinitialisation vient d'être envoyé à ${targetEmail}.`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (msg.toLowerCase().includes('rate limit')) {
         setAuthError('Veuillez patienter quelques instants avant de renvoyer un e-mail.');
       } else {
-        setAuthError("Impossible d'envoyer l'e-mail de réinitialisation. Vérifiez l'adresse.");
+        setAuthError("Impossible d'envoyer l'e-mail de réinitialisation. Vérifiez l'identifiant.");
       }
     } finally {
       setIsSendingReset(false);
@@ -963,15 +965,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               <form onSubmit={handleLogin} className="space-y-4 pt-2">
                 <div className="text-left space-y-1.5">
                   <label className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
-                    Email Administrateur
+                    Nom d'utilisateur ou Email
                   </label>
                   <input
-                    type="email"
+                    type="text"
                     required
-                    autoComplete="email"
+                    autoComplete="username"
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
-                    placeholder="ex: intrimind@gmail.com"
+                    placeholder="decor_home_terki"
                     className="w-full text-sm py-3 px-4 bg-[#FAF8F5] border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432] focus:ring-1 focus:ring-[#9C5432]"
                     autoFocus
                   />
