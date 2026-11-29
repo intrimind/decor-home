@@ -902,7 +902,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         value={settingsForm.whatsappNumber}
                         onChange={(e) => setSettingsForm({ ...settingsForm, whatsappNumber: e.target.value })}
                         className="w-full px-3 py-2 text-xs sm:text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-md focus:border-[#9C5432] focus:outline-none font-mono"
-                        placeholder="ex: 213550123456"
+                        placeholder="ex: 213563347203"
                       />
                     </div>
 

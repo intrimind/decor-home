@@ -2393,7 +2393,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         value={settingsForm.whatsappNumber}
                         onChange={(e) => setSettingsForm({ ...settingsForm, whatsappNumber: e.target.value })}
                         className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
-                        placeholder="213550123456"
+                        placeholder="213563347203"
                       />
                     </div>
 

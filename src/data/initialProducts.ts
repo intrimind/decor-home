@@ -3,8 +3,8 @@ import { Product, LookbookScene, StoreSettings } from '../types';
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   storeName: 'Décor Home',
   tagline: "L'Art de Vivre & Décoration d'Intérieur Haut de Gamme",
-  phone: '+213 550 12 34 56',
-  whatsappNumber: '213550123456',
+  phone: '0563 34 72 03',
+  whatsappNumber: '213563347203',
   whatsappPreFilledMessage: 'Bonjour Décor Home, je souhaite des renseignements sur vos collections de décoration.',
   instagramUrl: 'https://instagram.com/decorhome_bejaia',
   tiktokUrl: 'https://tiktok.com/@decorhome_dz',

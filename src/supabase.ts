@@ -41,10 +41,37 @@ function normalizeProduct(product: Product): Product {
   };
 }
 
+const LEGACY_PLACEHOLDER_PHONES = new Set([
+  '+213 550 12 34 56',
+  '+213550123456',
+  '213550123456',
+  '0550 12 34 56',
+  '0550123456',
+]);
+
+function normalizeWhatsappDigits(raw?: string): string {
+  const digits = (raw || '').replace(/[^0-9]/g, '');
+  if (!digits || digits === '213550123456' || digits === '0550123456') {
+    return DEFAULT_STORE_SETTINGS.whatsappNumber;
+  }
+  if (/^0[567]\d{8}$/.test(digits)) {
+    return `213${digits.slice(1)}`;
+  }
+  return digits;
+}
+
 function normalizeStoreSettings(settings: StoreSettings): StoreSettings {
+  const rawPhone = (settings.phone || '').trim();
+  const phone =
+    !rawPhone || LEGACY_PLACEHOLDER_PHONES.has(rawPhone)
+      ? DEFAULT_STORE_SETTINGS.phone
+      : rawPhone;
+
   return {
     ...DEFAULT_STORE_SETTINGS,
     ...settings,
+    phone,
+    whatsappNumber: normalizeWhatsappDigits(settings.whatsappNumber),
     heroImage: normalizeAssetUrl(settings.heroImage) || DEFAULT_STORE_SETTINGS.heroImage,
     showroomImage: normalizeAssetUrl(settings.showroomImage) || DEFAULT_STORE_SETTINGS.showroomImage,
   };
