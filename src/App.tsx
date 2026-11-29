@@ -18,13 +18,26 @@ import { ContactPage } from './components/ContactPage';
 import { ProductModal } from './components/ProductModal';
 import { AdminPage } from './components/AdminPage';
 import { Footer } from './components/Footer';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, ArrowUp } from 'lucide-react';
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>(getLocalProducts() || INITIAL_PRODUCTS);
   const [settings, setSettings] = useState<StoreSettings>(getLocalStoreSettings() || DEFAULT_STORE_SETTINGS);
   const [lookbooks, setLookbooks] = useState<LookbookScene[]>(getLocalLookbooks() || LOOKBOOK_SCENES);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Dedicated Route View: 'public' | 'admin'
   const [currentView, setCurrentView] = useState<'public' | 'admin'>(() => {
@@ -252,6 +265,18 @@ export default function App() {
       >
         <MessageCircle className="w-6 h-6" />
       </a>
+
+      {/* Floating Scroll to Top Button */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 left-6 sm:bottom-6 sm:left-auto sm:right-6 z-30 p-3.5 bg-[#4A3C31] hover:bg-[#9C5432] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group cursor-pointer"
+          aria-label="Retour en haut de page"
+          title="Retour en haut de page"
+        >
+          <ArrowUp className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
+        </button>
+      )}
 
     </div>
   );

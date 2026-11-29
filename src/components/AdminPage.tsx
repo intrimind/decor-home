@@ -25,7 +25,8 @@ import {
   MapPin,
   Tag,
   KeyRound,
-  EyeOff
+  EyeOff,
+  ArrowUp
 } from 'lucide-react';
 import { Product, StoreSettings, Category, BadgeType, LookbookScene, LookbookHotspot } from '../types';
 import { CATEGORIES } from './Catalog';
@@ -82,6 +83,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   // Active Tab: 'products' | 'lookbooks' | 'settings' | 'reset'
   const [activeTab, setActiveTab] = useState<'products' | 'lookbooks' | 'settings' | 'reset'>('products');
+
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Lookbook Editing / Adding State
   const [editingLookbook, setEditingLookbook] = useState<LookbookScene | null>(null);
@@ -2770,6 +2785,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           </button>
         </div>
       </footer>
+
+      {/* Floating Scroll to Top Button */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 z-30 p-3.5 bg-[#4A3C31] hover:bg-[#9C5432] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group cursor-pointer"
+          aria-label="Retour en haut de page"
+          title="Retour en haut de page"
+        >
+          <ArrowUp className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
+        </button>
+      )}
 
     </div>
   );
