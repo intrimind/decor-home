@@ -29,3 +29,17 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #9e978b;
 }
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45%, 100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 4.2s ease-in-out infinite;
+}
+

@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Instagram, Phone, ArrowUp } from 'lucide-react';
+import { MessageCircle, Instagram, Phone, ArrowUp, Mail, ArrowUpRight } from 'lucide-react';
 import { StoreSettings } from '../types';
 
 interface FooterProps {
@@ -143,8 +143,24 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom Bar: Exact Copyright */}
         <div className="pt-8 border-t border-[#292524] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#78716C]">
-          <p className="text-[#A8A29E]">
-            2026. Tous droits réservés: Intrimind, Béjaïa.
+          <p className="text-[#A8A29E] flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span>2026. Tous droits réservés :</span>
+            <a
+              href="mailto:intrimind@gmail.com?subject=Contact%20depuis%20D%C3%A9cor%20Home"
+              title="Contacter Intrimind par e-mail : intrimind@gmail.com"
+              aria-label="Envoyer un e-mail à Intrimind, Béjaïa (intrimind@gmail.com)"
+              className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-md border border-[#C87D55]/45 bg-[#26211E] px-2.5 py-1 shadow-[0_0_16px_rgba(200,125,85,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2956A] hover:shadow-[0_0_24px_rgba(200,125,85,0.48)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C87D55]"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#F5E6D3]/20 to-transparent animate-shimmer-sweep"
+              />
+              <Mail className="relative w-3.5 h-3.5 text-[#E2956A] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+              <span className="relative font-semibold tracking-wide bg-gradient-to-r from-[#F5E6D3] via-[#E2956A] to-[#F5E6D3] bg-clip-text text-transparent">
+                Intrimind, Béjaïa.
+              </span>
+              <ArrowUpRight className="relative w-3 h-3 text-[#C87D55] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5E6D3]" />
+            </a>
           </p>
 
           <button
