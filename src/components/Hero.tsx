@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, ArrowDown, Sparkles, Compass, ShieldCheck, Clock } from 'lucide-react';
+import { MessageCircle, ArrowDown, Sparkles, Wallet, ShieldCheck, Clock } from 'lucide-react';
 import { StoreSettings } from '../types';
 
 interface HeroProps {
@@ -88,11 +88,11 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
 
           <div className="p-3.5 sm:p-5 bg-[#EFECE6] rounded-xl border border-[#CFCAC0] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
             <div className="p-2 sm:p-2.5 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0">
-              <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 w-full">
-              <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Conseil Personnalisé</h4>
-              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">Accompagnement dans vos choix d'agencement</p>
+              <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Réservation par Versements</h4>
+              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">Possibilité de versements · Retrait de vos articles sous 10 jours max</p>
             </div>
           </div>
 
@@ -101,8 +101,8 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
               <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 w-full">
-              <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Séries Limitées</h4>
-              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">Pièces uniques et fabrication en ateliers d'art</p>
+              <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Qualité Marque Alpha</h4>
+              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">L'excellence de la meilleure marque en Algérie pour votre intérieur</p>
             </div>
           </div>
 
