@@ -105,7 +105,7 @@ export const Catalog: React.FC<CatalogProps> = ({
   };
 
   return (
-    <section id="catalogue" className="py-16 bg-[#FAF8F5] scroll-mt-20">
+    <section id="catalogue" className="py-16 bg-[#E5E2DC] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -116,13 +116,13 @@ export const Catalog: React.FC<CatalogProps> = ({
           <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1917] font-normal tracking-tight">
             Les Pièces Singulières
           </h2>
-          <p className="text-xs sm:text-sm text-[#78716C] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5E5953] leading-relaxed">
             Parcourez nos collections actuelles exposées en boutique. Cliquez sur chaque pièce pour contempler ses détails, ses dimensions et nous contacter directement sur WhatsApp.
           </p>
         </div>
 
         {/* Dynamic Category Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar border-b border-[#E8E2D8]">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar border-b border-[#CFCAC0]">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -132,7 +132,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                 className={`px-4 py-2 text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap rounded-md transition-colors cursor-pointer shrink-0 ${
                   isActive
                     ? 'bg-[#1C1917] text-white shadow-sm'
-                    : 'text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6]'
+                    : 'text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC]'
                 }`}
               >
                 {cat.label}
@@ -142,22 +142,22 @@ export const Catalog: React.FC<CatalogProps> = ({
         </div>
 
         {/* Filters Bar: Search, Status tabs & Sorting */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 bg-white p-4 rounded-xl border border-[#E8E2D8] shadow-sm">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 bg-[#EFECE6] p-4 rounded-xl border border-[#CFCAC0] shadow-sm">
           
           {/* Instant Search Bar */}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A8A29E]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6E6963]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher par nom, matière (travertin, laiton...), réf..."
-              className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-md focus:outline-none focus:border-[#9C5432] text-[#1C1917] placeholder-[#A8A29E] transition-colors"
+              className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-md focus:outline-none focus:border-[#9C5432] text-[#1C1917] placeholder-[#6E6963] transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#78716C] hover:text-[#1C1917]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#5E5953] hover:text-[#1C1917]"
               >
                 Effacer
               </button>
@@ -170,8 +170,8 @@ export const Catalog: React.FC<CatalogProps> = ({
               onClick={() => setStatusFilter('all')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
                 statusFilter === 'all'
-                  ? 'bg-[#EFECE6] text-[#1C1917] font-semibold'
-                  : 'text-[#78716C] hover:text-[#1C1917]'
+                  ? 'bg-[#D8D4CC] text-[#1C1917] font-semibold'
+                  : 'text-[#5E5953] hover:text-[#1C1917]'
               }`}
             >
               Tous ({products.length})
@@ -180,8 +180,8 @@ export const Catalog: React.FC<CatalogProps> = ({
               onClick={() => setStatusFilter('nouveautes')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
                 statusFilter === 'nouveautes'
-                  ? 'bg-[#EFECE6] text-[#1C1917] font-semibold'
-                  : 'text-[#78716C] hover:text-[#1C1917]'
+                  ? 'bg-[#D8D4CC] text-[#1C1917] font-semibold'
+                  : 'text-[#5E5953] hover:text-[#1C1917]'
               }`}
             >
               Nouveautés
@@ -190,8 +190,8 @@ export const Catalog: React.FC<CatalogProps> = ({
               onClick={() => setStatusFilter('coups-de-coeur')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
                 statusFilter === 'coups-de-coeur'
-                  ? 'bg-[#EFECE6] text-[#1C1917] font-semibold'
-                  : 'text-[#78716C] hover:text-[#1C1917]'
+                  ? 'bg-[#D8D4CC] text-[#1C1917] font-semibold'
+                  : 'text-[#5E5953] hover:text-[#1C1917]'
               }`}
             >
               Coups de cœur
@@ -200,8 +200,8 @@ export const Catalog: React.FC<CatalogProps> = ({
               onClick={() => setStatusFilter('in-stock')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
                 statusFilter === 'in-stock'
-                  ? 'bg-[#EFECE6] text-[#1C1917] font-semibold'
-                  : 'text-[#78716C] hover:text-[#1C1917]'
+                  ? 'bg-[#D8D4CC] text-[#1C1917] font-semibold'
+                  : 'text-[#5E5953] hover:text-[#1C1917]'
               }`}
             >
               En stock
@@ -210,11 +210,11 @@ export const Catalog: React.FC<CatalogProps> = ({
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2 shrink-0">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#78716C]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#5E5953]" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md px-3 py-2 text-[#1C1917] focus:outline-none focus:border-[#9C5432] cursor-pointer"
+              className="text-xs bg-[#E5E2DC] border border-[#CFCAC0] rounded-md px-3 py-2 text-[#1C1917] focus:outline-none focus:border-[#9C5432] cursor-pointer"
             >
               <option value="recommended">Sélection Recommandée</option>
               <option value="price-asc">Prix : Croissant</option>
@@ -226,7 +226,7 @@ export const Catalog: React.FC<CatalogProps> = ({
         </div>
 
         {/* Product Count Indicator */}
-        <div className="flex items-center justify-between text-xs text-[#78716C] mb-6 px-1">
+        <div className="flex items-center justify-between text-xs text-[#5E5953] mb-6 px-1">
           <span>{filteredProducts.length} pièces exposées</span>
           {(searchQuery || selectedCategory !== 'tous' || statusFilter !== 'all') && (
             <button
@@ -244,10 +244,10 @@ export const Catalog: React.FC<CatalogProps> = ({
 
         {/* Empty State */}
         {filteredProducts.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-2xl border border-[#E8E2D8] max-w-lg mx-auto p-8 space-y-4">
-            <AlertCircle className="w-10 h-10 text-[#A8A29E] mx-auto" />
+          <div className="text-center py-16 bg-[#EFECE6] rounded-2xl border border-[#CFCAC0] max-w-lg mx-auto p-8 space-y-4">
+            <AlertCircle className="w-10 h-10 text-[#6E6963] mx-auto" />
             <h3 className="font-serif text-xl text-[#1C1917]">Aucune pièce trouvée</h3>
-            <p className="text-xs sm:text-sm text-[#78716C]">
+            <p className="text-xs sm:text-sm text-[#5E5953]">
               Aucun article ne correspond à votre recherche "{searchQuery}". Essayez d'autres mots-clés comme "laiton", "travertin", "chêne" ou réinitialisez les filtres.
             </p>
             <button
@@ -272,12 +272,12 @@ export const Catalog: React.FC<CatalogProps> = ({
             return (
               <div
                 key={product.id}
-                className="group bg-white rounded-xl overflow-hidden border border-[#E8E2D8] hover:border-[#D6CEBE] hover:shadow-lg transition-all duration-300 flex flex-col"
+                className="group bg-[#EFECE6] rounded-xl overflow-hidden border border-[#CFCAC0] hover:border-[#B5AFA4] hover:shadow-lg transition-all duration-300 flex flex-col"
               >
                 {/* Image Container with Hover Swap / Zoom */}
                 <div 
                   onClick={() => onSelectProduct(product)}
-                  className="relative aspect-[4/3] bg-[#F5F2EB] overflow-hidden cursor-pointer"
+                  className="relative aspect-[4/3] bg-[#DDD9D2] overflow-hidden cursor-pointer"
                 >
                   <img
                     src={primaryImage}
@@ -289,12 +289,12 @@ export const Catalog: React.FC<CatalogProps> = ({
                   {/* Badges: Clean unboxed metadata per Zero-Pill rules */}
                   <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                     {product.badge === 'coup-de-coeur' && (
-                      <span className="text-[10px] tracking-widest uppercase font-semibold text-[#FAF8F5] bg-[#9C5432] px-2 py-0.5 rounded shadow-sm">
+                      <span className="text-[10px] tracking-widest uppercase font-semibold text-[#EFECE6] bg-[#9C5432] px-2 py-0.5 rounded shadow-sm">
                         Coup de cœur
                       </span>
                     )}
                     {product.badge === 'nouveaute' && (
-                      <span className="text-[10px] tracking-widest uppercase font-semibold text-[#1C1917] bg-[#EAE4D9] px-2 py-0.5 rounded shadow-sm">
+                      <span className="text-[10px] tracking-widest uppercase font-semibold text-[#1C1917] bg-[#E5E2DC] px-2 py-0.5 rounded shadow-sm">
                         Nouveauté
                       </span>
                     )}
@@ -326,7 +326,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                         e.stopPropagation();
                         onSelectProduct(product);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-[#1C1917] text-xs font-medium rounded-md shadow hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#EFECE6] text-[#1C1917] text-xs font-medium rounded-md shadow hover:bg-[#E5E2DC] transition-colors cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Fiche Détaillée</span>
@@ -338,12 +338,12 @@ export const Catalog: React.FC<CatalogProps> = ({
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-1.5">
                     {/* Unboxed Metadata with Typographic Separator */}
-                    <div className="flex items-center gap-2 text-[11px] text-[#78716C] uppercase tracking-wider">
+                    <div className="flex items-center gap-2 text-[11px] text-[#5E5953] uppercase tracking-wider">
                       <span>{product.category.replace('-', ' ')}</span>
                       {product.reference && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="font-mono text-[#A8A29E]">{product.reference}</span>
+                          <span className="font-mono text-[#6E6963]">{product.reference}</span>
                         </>
                       )}
                     </div>
@@ -358,16 +358,16 @@ export const Catalog: React.FC<CatalogProps> = ({
 
                     {/* Material & Dimension preview */}
                     {product.material && (
-                      <p className="text-xs text-[#78716C] line-clamp-1">
+                      <p className="text-xs text-[#5E5953] line-clamp-1">
                         {product.material}
                       </p>
                     )}
                   </div>
 
                   {/* Card Bottom: Price & Quick WhatsApp Button */}
-                  <div className="pt-3 border-t border-[#F5F2EB] flex items-center justify-between">
+                  <div className="pt-3 border-t border-[#DDD9D2] flex items-center justify-between">
                     <div>
-                      <span className="block text-[10px] text-[#A8A29E] uppercase tracking-wider">Tarif Showroom</span>
+                      <span className="block text-[10px] text-[#6E6963] uppercase tracking-wider">Tarif Showroom</span>
                       <span className="text-base font-semibold text-[#1C1917] font-mono tabular-nums">
                         {formatPrice(product.price)}
                       </span>

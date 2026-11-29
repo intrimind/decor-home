@@ -103,7 +103,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
     : undefined;
 
   return (
-    <section id="lookbook" className="py-20 bg-[#F5F2EB] border-t border-b border-[#E8E2D8] scroll-mt-20">
+    <section id="lookbook" className="py-20 bg-[#DDD9D2] border-t border-b border-[#CFCAC0] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}
@@ -116,7 +116,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
             <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1917] font-normal tracking-tight">
               Le Lookbook Décor Home
             </h2>
-            <p className="text-xs sm:text-sm text-[#78716C] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5E5953] leading-relaxed">
               Explorez nos ambiances signatures photographiées au showroom. Survolez ou cliquez sur les pastilles interactives sur l'image pour découvrir chaque objet qui compose la scène.
             </p>
           </div>
@@ -133,7 +133,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                 className={`px-4 py-2.5 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                   activeScene.id === scene.id
                     ? 'bg-[#1C1917] text-white shadow-sm'
-                    : 'bg-white text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] border border-[#E8E2D8]'
+                    : 'bg-[#EFECE6] text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC] border border-[#CFCAC0]'
                 }`}
               >
                 {scene.title.split('&')[0].trim()}
@@ -146,7 +146,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Main Visual with Interactive Hotspots (Left 8 cols) */}
-          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden bg-[#1C1917] shadow-xl border border-[#E8E2D8]">
+          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden bg-[#1C1917] shadow-xl border border-[#CFCAC0]">
             <div
               className="relative aspect-[4/3] w-full"
               onClick={() => {
@@ -201,11 +201,11 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                       className={`relative w-8 h-8 rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer ${
                         isHovered
                           ? 'scale-110 bg-[#9C5432] text-white'
-                          : 'bg-white/95 backdrop-blur-md text-[#1C1917] hover:scale-110 hover:bg-[#9C5432] hover:text-white'
+                          : 'bg-[#EFECE6]/95 backdrop-blur-md text-[#1C1917] hover:scale-110 hover:bg-[#9C5432] hover:text-white'
                       }`}
                       aria-label={hs.label}
                     >
-                      <span className="absolute inset-0 rounded-full bg-white animate-ping opacity-40 pointer-events-none" />
+                      <span className="absolute inset-0 rounded-full bg-[#EFECE6] animate-ping opacity-40 pointer-events-none" />
                       <Tag className="w-3.5 h-3.5 relative z-10" />
                     </button>
                   </div>
@@ -224,7 +224,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                   onMouseEnter={() => handleOpenHotspot(hoveredHotspot.id)}
                   onMouseLeave={handleScheduleCloseHotspot}
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute w-[240px] max-w-[calc(100%-16px)] bg-white/95 backdrop-blur-md rounded-xl p-3 shadow-2xl border border-[#E8E2D8] text-left z-50 transition-opacity duration-150"
+                  className="absolute w-[240px] max-w-[calc(100%-16px)] bg-[#EFECE6]/95 backdrop-blur-md rounded-xl p-3 shadow-2xl border border-[#CFCAC0] text-left z-50 transition-opacity duration-150"
                 >
                   {hoveredProduct ? (
                     <>
@@ -233,7 +233,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                           src={hoveredProduct.images?.[0] || '/assets/images/hero_decor_home_salon_1793732697943.jpg'}
                           alt={hoveredProduct.title}
                           referrerPolicy="no-referrer"
-                          className="w-12 h-12 sm:w-14 sm:h-14 object-cover rounded-md bg-[#FAF8F5] shrink-0"
+                          className="w-12 h-12 sm:w-14 sm:h-14 object-cover rounded-md bg-[#E5E2DC] shrink-0"
                         />
                         <div className="overflow-hidden min-w-0">
                           <span className="text-[10px] text-[#9C5432] font-semibold uppercase tracking-wider block">
@@ -264,7 +264,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                       <h4 className="text-xs font-semibold text-[#1C1917]">
                         {hoveredHotspot.label || 'Pièce Décor Home'}
                       </h4>
-                      <p className="text-[11px] text-[#78716C]">
+                      <p className="text-[11px] text-[#5E5953]">
                         Disponible sur demande au showroom Décor Home Béjaïa.
                       </p>
                     </div>
@@ -285,7 +285,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
           </div>
 
           {/* Items Composition List (Right 4 cols) */}
-          <div className="lg:col-span-4 bg-white rounded-2xl p-6 border border-[#E8E2D8] shadow-sm space-y-6">
+          <div className="lg:col-span-4 bg-[#EFECE6] rounded-2xl p-6 border border-[#CFCAC0] shadow-sm space-y-6">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9C5432] block">
                 Objets de la Scène
@@ -293,7 +293,7 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
               <h3 className="font-serif text-xl text-[#1C1917] font-medium mt-1">
                 Composition de la Pièce
               </h3>
-              <p className="text-xs text-[#78716C] mt-2 leading-relaxed">
+              <p className="text-xs text-[#5E5953] mt-2 leading-relaxed">
                 {activeScene.description}
               </p>
             </div>
@@ -305,26 +305,26 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                   <div
                     key={p.id}
                     onClick={() => onSelectProduct(p)}
-                    className="p-3 rounded-xl border border-[#E8E2D8] hover:border-[#9C5432] hover:bg-[#FAF8F5] transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-3 rounded-xl border border-[#CFCAC0] hover:border-[#9C5432] hover:bg-[#E5E2DC] transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       <img
                         src={p.images?.[0] || '/assets/images/hero_decor_home_salon_1793732697943.jpg'}
                         alt={p.title}
                         referrerPolicy="no-referrer"
-                        className="w-12 h-12 object-cover rounded-lg bg-[#FAF8F5] shrink-0"
+                        className="w-12 h-12 object-cover rounded-lg bg-[#E5E2DC] shrink-0"
                       />
                       <div className="overflow-hidden">
                         <p className="text-xs font-semibold text-[#1C1917] group-hover:text-[#9C5432] transition-colors truncate">
                           {p.title}
                         </p>
-                        <p className="text-[11px] text-[#78716C] font-mono mt-0.5">
+                        <p className="text-[11px] text-[#5E5953] font-mono mt-0.5">
                           {formatPrice(p.price)}
                         </p>
                       </div>
                     </div>
 
-                    <ArrowRight className="w-4 h-4 text-[#A8A29E] group-hover:text-[#9C5432] group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                    <ArrowRight className="w-4 h-4 text-[#6E6963] group-hover:text-[#9C5432] group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
                   </div>
                 ))
               ) : (activeScene.hotspots || []).length > 0 ? (
@@ -334,32 +334,32 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
                     onMouseEnter={() => handleOpenHotspot(hs.id)}
                     onMouseLeave={handleScheduleCloseHotspot}
                     onClick={() => handleOpenHotspot(hs.id)}
-                    className="p-3 rounded-xl border border-[#E8E2D8] hover:border-[#9C5432] hover:bg-[#FAF8F5] transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-3 rounded-xl border border-[#CFCAC0] hover:border-[#9C5432] hover:bg-[#E5E2DC] transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="w-10 h-10 rounded-lg bg-[#FAF8F5] border border-[#E8E2D8] flex items-center justify-center text-[#9C5432] shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-[#E5E2DC] border border-[#CFCAC0] flex items-center justify-center text-[#9C5432] shrink-0">
                         <Tag className="w-4 h-4" />
                       </div>
                       <div className="overflow-hidden">
                         <p className="text-xs font-semibold text-[#1C1917] group-hover:text-[#9C5432] transition-colors truncate">
                           {hs.label}
                         </p>
-                        <p className="text-[11px] text-[#78716C] mt-0.5">
+                        <p className="text-[11px] text-[#5E5953] mt-0.5">
                           Pièce de la mise en scène
                         </p>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#A8A29E] group-hover:text-[#9C5432] shrink-0 ml-2" />
+                    <ArrowRight className="w-4 h-4 text-[#6E6963] group-hover:text-[#9C5432] shrink-0 ml-2" />
                   </div>
                 ))
               ) : (
-                <p className="text-xs text-[#78716C] italic py-4 text-center bg-[#FAF8F5] rounded-xl border border-dashed border-[#E8E2D8]">
+                <p className="text-xs text-[#5E5953] italic py-4 text-center bg-[#E5E2DC] rounded-xl border border-dashed border-[#CFCAC0]">
                   Aucune pièce associée à cette ambiance pour le moment.
                 </p>
               )}
             </div>
 
-            <div className="pt-2 border-t border-[#E8E2D8] text-[11px] text-[#78716C] text-center">
+            <div className="pt-2 border-t border-[#CFCAC0] text-[11px] text-[#5E5953] text-center">
               Des pièces pensées pour s'harmoniser naturellement dans votre espace.
             </div>
           </div>

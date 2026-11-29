@@ -14,11 +14,11 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
   )}`;
 
   return (
-    <section id="accueil" className="relative bg-[#FAF8F5] pt-4 pb-12 sm:pb-16 border-b border-[#E8E2D8]">
+    <section id="accueil" className="relative bg-[#E5E2DC] pt-4 pb-12 sm:pb-16 border-b border-[#CFCAC0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Hero Showcase */}
-        <div className="relative rounded-2xl overflow-hidden bg-[#1C1917] text-[#FAF8F5] shadow-xl min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-end">
+        <div className="relative rounded-2xl overflow-hidden bg-[#1C1917] text-[#EFECE6] shadow-xl min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-end">
           
           {/* Background Image with Scrim */}
           <div className="absolute inset-0 z-0">
@@ -26,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
               src={(settings.heroImage || '/assets/images/hero_decor_home_salon_1793732697943.jpg').replace('/src/assets/images/', '/assets/images/')}
               alt="Salon showroom Décor Home"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center filter brightness-[0.92] transition-transform duration-1000 scale-100 hover:scale-105"
+              className="w-full h-full object-cover object-center filter brightness-[0.90] transition-transform duration-1000 scale-100 hover:scale-105"
             />
             {/* Measured contrast scrim */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
@@ -43,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
               L’Art de Sculpter l’Espace & la Lumière
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[#F5F2EB]/90 font-light leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base lg:text-lg text-[#EFECE6]/90 font-light leading-relaxed max-w-2xl">
               Découvrez notre sélection exclusive de pièces d’ébénisterie, luminaires sculpturaux et céramiques d’artisanat d’art. Une collection pensée pour éveiller les sens et sublimer les intérieurs singuliers.
             </p>
 
@@ -51,7 +51,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 onClick={onExploreClick}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#FAF8F5] text-[#1C1917] hover:bg-[#EAE4D9] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-md transition-colors shadow-lg cursor-pointer group"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#EFECE6] text-[#1C1917] hover:bg-[#DDD9D2] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-md transition-colors shadow-lg cursor-pointer group"
               >
                 <span>Explorer le Catalogue</span>
                 <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
@@ -76,43 +76,43 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExploreClick }) => {
 
         {/* 4-Column Showcase Trust Strip */}
         <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-2">
-          <div className="p-3.5 sm:p-5 bg-white rounded-xl border border-[#E8E2D8] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
-            <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] text-[#9C5432] shrink-0">
+          <div className="p-3.5 sm:p-5 bg-[#EFECE6] rounded-xl border border-[#CFCAC0] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
+            <div className="p-2 sm:p-2.5 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 w-full">
               <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Matières Nobles</h4>
-              <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 leading-snug break-words">Travertin, laiton brossé, chêne & grès artisanal</p>
+              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">Travertin, laiton brossé, chêne & grès artisanal</p>
             </div>
           </div>
 
-          <div className="p-3.5 sm:p-5 bg-white rounded-xl border border-[#E8E2D8] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
-            <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] text-[#9C5432] shrink-0">
+          <div className="p-3.5 sm:p-5 bg-[#EFECE6] rounded-xl border border-[#CFCAC0] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
+            <div className="p-2 sm:p-2.5 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0">
               <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 w-full">
               <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Conseil Personnalisé</h4>
-              <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 leading-snug break-words">Accompagnement dans vos choix d'agencement</p>
+              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">Accompagnement dans vos choix d'agencement</p>
             </div>
           </div>
 
-          <div className="p-3.5 sm:p-5 bg-white rounded-xl border border-[#E8E2D8] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
-            <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] text-[#9C5432] shrink-0">
+          <div className="p-3.5 sm:p-5 bg-[#EFECE6] rounded-xl border border-[#CFCAC0] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
+            <div className="p-2 sm:p-2.5 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0">
               <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 w-full">
               <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Séries Limitées</h4>
-              <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 leading-snug break-words">Pièces uniques et fabrication en ateliers d'art</p>
+              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">Pièces uniques et fabrication en ateliers d'art</p>
             </div>
           </div>
 
-          <div className="p-3.5 sm:p-5 bg-white rounded-xl border border-[#E8E2D8] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
-            <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] text-[#9C5432] shrink-0">
+          <div className="p-3.5 sm:p-5 bg-[#EFECE6] rounded-xl border border-[#CFCAC0] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 overflow-hidden">
+            <div className="p-2 sm:p-2.5 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0">
               <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 w-full">
               <h4 className="text-xs sm:text-sm font-semibold text-[#1C1917] break-words">Showroom Ouvert 6j/7</h4>
-              <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 leading-snug break-words">{settings.address}, {settings.city}</p>
+              <p className="text-[11px] sm:text-xs text-[#5E5953] mt-0.5 leading-snug break-words">{settings.address}, {settings.city}</p>
             </div>
           </div>
         </div>

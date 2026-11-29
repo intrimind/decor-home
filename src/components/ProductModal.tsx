@@ -74,13 +74,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       
       {/* Modal Container */}
       <div 
-        className="relative bg-[#FAF8F5] w-full max-w-full sm:max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-[#E8E2D8] max-h-[94vh] flex flex-col my-auto"
+        className="relative bg-[#E5E2DC] w-full max-w-full sm:max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-[#CFCAC0] max-h-[94vh] flex flex-col my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Top Control Bar */}
-        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E8E2D8] bg-[#FAF8F5] shrink-0 min-w-0">
-          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs uppercase tracking-wider text-[#78716C] min-w-0 truncate">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#CFCAC0] bg-[#EFECE6] shrink-0 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs uppercase tracking-wider text-[#5E5953] min-w-0 truncate">
             <span className="font-semibold text-[#1C1917] truncate">Décor Home</span>
             {product.reference && (
               <>
@@ -93,7 +93,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] rounded-md transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC] rounded-md transition-colors cursor-pointer"
               title="Copier le lien de la fiche"
             >
               {copied ? (
@@ -111,7 +111,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-1.5 text-[#78716C] hover:text-[#1C1917] hover:bg-[#EFECE6] rounded-md transition-colors cursor-pointer"
+              className="p-1.5 text-[#5E5953] hover:text-[#1C1917] hover:bg-[#D8D4CC] rounded-md transition-colors cursor-pointer"
               aria-label="Fermer la fiche produit"
             >
               <X className="w-5 h-5" />
@@ -127,7 +127,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             
             {/* Left Column: Multi-Angle Gallery */}
             <div className="lg:col-span-7 space-y-4 min-w-0 w-full">
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F2EB] border border-[#E8E2D8] shadow-sm w-full">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#DDD9D2] border border-[#CFCAC0] shadow-sm w-full">
                 <img
                   src={images[activeImageIndex] || images[0]}
                   alt={`${product.title} - vue ${activeImageIndex + 1}`}
@@ -153,7 +153,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       key={idx}
                       onClick={() => setActiveImageIndex(idx)}
                       className={`relative w-16 h-14 sm:w-20 sm:h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
-                        activeImageIndex === idx ? 'border-[#9C5432] shadow-sm' : 'border-[#E8E2D8] opacity-70 hover:opacity-100'
+                        activeImageIndex === idx ? 'border-[#9C5432] shadow-sm' : 'border-[#CFCAC0] opacity-70 hover:opacity-100'
                       }`}
                     >
                       <img
@@ -182,9 +182,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </div>
 
               {/* Price & Stock Indicator */}
-              <div className="p-3.5 sm:p-4 bg-white rounded-xl border border-[#E8E2D8] flex flex-wrap items-center justify-between gap-3">
+              <div className="p-3.5 sm:p-4 bg-[#EFECE6] rounded-xl border border-[#CFCAC0] flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="text-[11px] uppercase tracking-wider text-[#78716C] block">Tarif Showroom</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#5E5953] block">Tarif Showroom</span>
                   <span className="text-xl sm:text-2xl font-bold font-mono text-[#1C1917] tabular-nums">
                     {formatPrice(product.price)}
                   </span>
@@ -211,7 +211,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1C1917]">
                     L'Histoire de la Pièce
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed break-words">
+                  <p className="text-xs sm:text-sm text-[#44403C] leading-relaxed break-words">
                     {product.description}
                   </p>
                 </div>
@@ -219,13 +219,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
               {/* Technical Specifications */}
               {(product.dimensions || product.material || product.reference) && (
-                <div className="border-t border-b border-[#E8E2D8] py-4 space-y-3 min-w-0">
+                <div className="border-t border-b border-[#CFCAC0] py-4 space-y-3 min-w-0">
                   {product.dimensions && (
                     <div className="flex items-start gap-3 text-xs min-w-0">
                       <Ruler className="w-4 h-4 text-[#9C5432] shrink-0 mt-0.5" />
                       <div className="min-w-0 break-words">
                         <span className="font-semibold text-[#1C1917]">Dimensions : </span>
-                        <span className="text-[#57534E]">{product.dimensions}</span>
+                        <span className="text-[#44403C]">{product.dimensions}</span>
                       </div>
                     </div>
                   )}
@@ -235,7 +235,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       <Layers className="w-4 h-4 text-[#9C5432] shrink-0 mt-0.5" />
                       <div className="min-w-0 break-words">
                         <span className="font-semibold text-[#1C1917]">Matières & Finitions : </span>
-                        <span className="text-[#57534E]">{product.material}</span>
+                        <span className="text-[#44403C]">{product.material}</span>
                       </div>
                     </div>
                   )}
@@ -245,7 +245,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       <Tag className="w-4 h-4 text-[#9C5432] shrink-0 mt-0.5" />
                       <div className="min-w-0 break-words">
                         <span className="font-semibold text-[#1C1917]">Référence Unique : </span>
-                        <span className="font-mono text-[#57534E]">{product.reference}</span>
+                        <span className="font-mono text-[#44403C]">{product.reference}</span>
                       </div>
                     </div>
                   )}
@@ -263,7 +263,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <MessageCircle className="w-5 h-5 shrink-0" />
                   <span>Demander des infos sur WhatsApp</span>
                 </a>
-                <p className="text-[11px] text-[#78716C] text-center">
+                <p className="text-[11px] text-[#5E5953] text-center">
                   Ouvre WhatsApp avec la référence pré-remplie · Réponse rapide de nos décorateurs
                 </p>
               </div>
@@ -276,7 +276,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       href={product.instagramReelUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-[#57534E] hover:text-[#1C1917] bg-white px-3 py-1.5 rounded-md border border-[#E8E2D8] hover:border-[#1C1917] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#44403C] hover:text-[#1C1917] bg-[#EFECE6] px-3 py-1.5 rounded-md border border-[#CFCAC0] hover:border-[#1C1917] transition-colors"
                     >
                       <Video className="w-3.5 h-3.5 text-[#E1306C]" />
                       <span>Voir en vidéo sur Instagram Reel</span>
@@ -288,7 +288,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       href={product.tiktokVideoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-[#57534E] hover:text-[#1C1917] bg-white px-3 py-1.5 rounded-md border border-[#E8E2D8] hover:border-[#1C1917] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#44403C] hover:text-[#1C1917] bg-[#EFECE6] px-3 py-1.5 rounded-md border border-[#CFCAC0] hover:border-[#1C1917] transition-colors"
                     >
                       <Video className="w-3.5 h-3.5 text-[#1C1917]" />
                       <span>Découvrir sur TikTok</span>
@@ -303,7 +303,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
           {/* Related / Complementary Look Section */}
           {relatedProducts.length > 0 && (
-            <div className="pt-6 border-t border-[#E8E2D8] space-y-4">
+            <div className="pt-6 border-t border-[#CFCAC0] space-y-4">
               <h3 className="font-serif text-xl text-[#1C1917]">
                 Pour Compléter ce Look
               </h3>
@@ -315,19 +315,19 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       onSelectProduct(rel);
                       setActiveImageIndex(0);
                     }}
-                    className="p-3 bg-white rounded-lg border border-[#E8E2D8] hover:border-[#9C5432] transition-colors cursor-pointer flex items-center gap-3 group"
+                    className="p-3 bg-[#EFECE6] rounded-lg border border-[#CFCAC0] hover:border-[#9C5432] transition-colors cursor-pointer flex items-center gap-3 group"
                   >
                     <img
                       src={rel.images?.[0]}
                       alt={rel.title}
                       referrerPolicy="no-referrer"
-                      className="w-16 h-16 shrink-0 object-cover rounded-md bg-[#F5F2EB]"
+                      className="w-16 h-16 shrink-0 object-cover rounded-md bg-[#DDD9D2]"
                     />
                     <div className="overflow-hidden min-w-0 flex-1">
                       <p className="text-xs font-medium text-[#1C1917] group-hover:text-[#9C5432] transition-colors truncate">
                         {rel.title}
                       </p>
-                      <p className="text-[11px] font-mono text-[#78716C] mt-0.5">
+                      <p className="text-[11px] font-mono text-[#5E5953] mt-0.5">
                         {formatPrice(rel.price)}
                       </p>
                       <span className="text-[10px] text-[#9C5432] underline mt-0.5 block">

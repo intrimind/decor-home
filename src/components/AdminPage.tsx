@@ -935,7 +935,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const outOfStockCount = products.filter(p => !p.hidden && !p.inStock).length;
 
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#1C1917] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#E5E2DC] text-[#1C1917] flex flex-col font-sans">
       
       {/* Top Admin Navigation Header */}
       <header id="admin-sticky-header" className="sticky top-0 z-40 bg-[#1C1917] text-[#FAF8F5] border-b border-[#292524] shadow-md">
@@ -1001,9 +1001,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         {/* UNAUTHENTICATED: Private Access Gate */}
         {!isAuthenticated ? (
           <div className="min-h-[70vh] flex items-center justify-center">
-            <div className="bg-white max-w-md w-full p-8 sm:p-10 rounded-2xl shadow-xl border border-[#E8E2D8] text-center space-y-6">
+            <div className="bg-[#EFECE6] max-w-md w-full p-8 sm:p-10 rounded-2xl shadow-xl border border-[#CFCAC0] text-center space-y-6">
               
-              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#9C5432] mx-auto flex items-center justify-center border border-[#E8E2D8] shadow-inner">
+              <div className="w-14 h-14 rounded-2xl bg-[#E5E2DC] text-[#9C5432] mx-auto flex items-center justify-center border border-[#CFCAC0] shadow-inner">
                 <Lock className="w-7 h-7" />
               </div>
 
@@ -1014,14 +1014,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
                   Administration Décor Home
                 </h1>
-                <p className="text-xs text-[#78716C] leading-relaxed">
+                <p className="text-xs text-[#5E5953] leading-relaxed">
                   Cette page est strictement réservée à l'équipe Décor Home pour gérer les pièces du showroom, les photos et les coordonnées.
                 </p>
               </div>
 
               <form onSubmit={handleLogin} className="space-y-4 pt-2">
                 <div className="text-left space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#44403C]">
                     Nom d'utilisateur ou Email
                   </label>
                   <input
@@ -1031,14 +1031,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
                     placeholder="decor_home_terki"
-                    className="w-full text-sm py-3 px-4 bg-[#FAF8F5] border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432] focus:ring-1 focus:ring-[#9C5432]"
+                    className="w-full text-sm py-3 px-4 bg-[#E5E2DC] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432] focus:ring-1 focus:ring-[#9C5432]"
                     autoFocus
                   />
                 </div>
 
                 <div className="text-left space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-[#44403C]">
                       Mot de passe
                     </label>
                     <button
@@ -1057,7 +1057,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
                     placeholder="Entrez votre mot de passe"
-                    className="w-full text-sm py-3 px-4 bg-[#FAF8F5] border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432] focus:ring-1 focus:ring-[#9C5432]"
+                    className="w-full text-sm py-3 px-4 bg-[#E5E2DC] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432] focus:ring-1 focus:ring-[#9C5432]"
                   />
                   {authError && (
                     <p className="text-xs text-rose-600 font-medium text-center pt-1">
@@ -1081,10 +1081,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 </button>
               </form>
 
-              <div className="pt-4 border-t border-[#E8E2D8]">
+              <div className="pt-4 border-t border-[#CFCAC0]">
                 <button
                   onClick={onNavigatePublic}
-                  className="text-xs text-[#78716C] hover:text-[#1C1917] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="text-xs text-[#5E5953] hover:text-[#1C1917] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Retourner à la vitrine visiteurs</span>
@@ -1099,55 +1099,55 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             
             {/* KPI Overview Summary Row */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-white p-5 rounded-xl border border-[#E8E2D8] shadow-xs">
-                <div className="flex items-center justify-between text-[#78716C] mb-2">
+              <div className="bg-[#EFECE6] p-5 rounded-xl border border-[#CFCAC0] shadow-xs">
+                <div className="flex items-center justify-between text-[#5E5953] mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider">Catalogue Actif</span>
                   <Package className="w-4 h-4 text-[#9C5432]" />
                 </div>
                 <div className="font-serif text-3xl font-bold text-[#1C1917]">
                   {products.length}
                 </div>
-                <span className="text-[11px] text-[#78716C]">Pièces de décoration</span>
+                <span className="text-[11px] text-[#5E5953]">Pièces de décoration</span>
               </div>
 
-              <div className="bg-white p-5 rounded-xl border border-[#E8E2D8] shadow-xs">
-                <div className="flex items-center justify-between text-[#78716C] mb-2">
+              <div className="bg-[#EFECE6] p-5 rounded-xl border border-[#CFCAC0] shadow-xs">
+                <div className="flex items-center justify-between text-[#5E5953] mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider">Disponibilité</span>
                   <Check className="w-4 h-4 text-emerald-600" />
                 </div>
                 <div className="font-serif text-3xl font-bold text-emerald-700">
                   {inStockCount}
                 </div>
-                <span className="text-[11px] text-[#78716C]">
+                <span className="text-[11px] text-[#5E5953]">
                   En stock ({outOfStockCount} sur commande · {hiddenCount} masqué{hiddenCount > 1 ? 's' : ''})
                 </span>
               </div>
 
-              <div className="bg-white p-5 rounded-xl border border-[#E8E2D8] shadow-xs">
-                <div className="flex items-center justify-between text-[#78716C] mb-2">
+              <div className="bg-[#EFECE6] p-5 rounded-xl border border-[#CFCAC0] shadow-xs">
+                <div className="flex items-center justify-between text-[#5E5953] mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider">Showroom</span>
                   <Layers className="w-4 h-4 text-[#9C5432]" />
                 </div>
                 <div className="font-semibold text-sm text-[#1C1917] truncate">
                   Béjaïa (Cité Djama BT D)
                 </div>
-                <span className="text-[11px] text-[#78716C]">Plus Code: P2XX+CJ9</span>
+                <span className="text-[11px] text-[#5E5953]">Plus Code: P2XX+CJ9</span>
               </div>
 
-              <div className="bg-white p-5 rounded-xl border border-[#E8E2D8] shadow-xs">
-                <div className="flex items-center justify-between text-[#78716C] mb-2">
+              <div className="bg-[#EFECE6] p-5 rounded-xl border border-[#CFCAC0] shadow-xs">
+                <div className="flex items-center justify-between text-[#5E5953] mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider">WhatsApp Showroom</span>
                   <Phone className="w-4 h-4 text-[#25D366]" />
                 </div>
                 <div className="font-mono text-sm font-semibold text-[#1C1917] truncate">
                   {settings.phone}
                 </div>
-                <span className="text-[11px] text-[#78716C]">Contact direct actif</span>
+                <span className="text-[11px] text-[#5E5953]">Contact direct actif</span>
               </div>
             </div>
 
             {/* Navigation Tabs Bar */}
-            <div id="admin-tabs-bar" className="bg-white rounded-xl border border-[#E8E2D8] shadow-xs p-1.5 flex items-center justify-between flex-wrap gap-2">
+            <div id="admin-tabs-bar" className="bg-[#EFECE6] rounded-xl border border-[#CFCAC0] shadow-xs p-1.5 flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => {
@@ -1158,7 +1158,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
                     activeTab === 'products'
                       ? 'bg-[#1C1917] text-white shadow-sm'
-                      : 'text-[#78716C] hover:text-[#1C1917] hover:bg-[#FAF8F5]'
+                      : 'text-[#5E5953] hover:text-[#1C1917] hover:bg-[#E5E2DC]'
                   }`}
                 >
                   Articles & Photos ({products.length})
@@ -1173,7 +1173,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                     activeTab === 'lookbooks'
                       ? 'bg-[#1C1917] text-white shadow-sm'
-                      : 'text-[#78716C] hover:text-[#1C1917] hover:bg-[#FAF8F5]'
+                      : 'text-[#5E5953] hover:text-[#1C1917] hover:bg-[#E5E2DC]'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#C87D55]" />
@@ -1185,7 +1185,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
                     activeTab === 'settings'
                       ? 'bg-[#1C1917] text-white shadow-sm'
-                      : 'text-[#78716C] hover:text-[#1C1917] hover:bg-[#FAF8F5]'
+                      : 'text-[#5E5953] hover:text-[#1C1917] hover:bg-[#E5E2DC]'
                   }`}
                 >
                   Coordonnées & Réseaux Sociaux
@@ -1196,7 +1196,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                     activeTab === 'reset'
                       ? 'bg-[#1C1917] text-white shadow-sm'
-                      : 'text-[#78716C] hover:text-[#1C1917] hover:bg-[#FAF8F5]'
+                      : 'text-[#5E5953] hover:text-[#1C1917] hover:bg-[#E5E2DC]'
                   }`}
                 >
                   <KeyRound className="w-3.5 h-3.5" />
@@ -1232,25 +1232,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   <div className="space-y-6">
                     
                     {/* Filters & Search Row */}
-                    <div className="bg-white p-4 rounded-xl border border-[#E8E2D8] flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="bg-[#EFECE6] p-4 rounded-xl border border-[#CFCAC0] flex flex-col sm:flex-row items-center justify-between gap-4">
                       <div className="relative w-full sm:w-80">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#78716C]" />
+                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#5E5953]" />
                         <input
                           type="text"
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Rechercher par titre, réf, matière..."
-                          className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md focus:border-[#9C5432] focus:outline-none"
+                          className="w-full pl-9 pr-3 py-2 text-xs bg-[#E5E2DC] border border-[#CFCAC0] rounded-md focus:border-[#9C5432] focus:outline-none"
                         />
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-[#78716C] whitespace-nowrap">Statut :</span>
+                          <span className="text-xs text-[#5E5953] whitespace-nowrap">Statut :</span>
                           <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value as 'tous' | 'in-stock' | 'on-order' | 'hidden')}
-                            className="text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
+                            className="text-xs bg-[#E5E2DC] border border-[#CFCAC0] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
                           >
                             <option value="tous">Tous les statuts</option>
                             <option value="in-stock">✓ En stock</option>
@@ -1260,11 +1260,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-[#78716C] whitespace-nowrap">Catégorie :</span>
+                          <span className="text-xs text-[#5E5953] whitespace-nowrap">Catégorie :</span>
                           <select
                             value={categoryFilter}
                             onChange={(e) => setCategoryFilter(e.target.value)}
-                            className="text-xs bg-[#FAF8F5] border border-[#E8E2D8] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
+                            className="text-xs bg-[#E5E2DC] border border-[#CFCAC0] rounded-md px-3 py-2 focus:border-[#9C5432] focus:outline-none cursor-pointer"
                           >
                             <option value="tous">Toutes les catégories</option>
                             {CATEGORIES.filter(c => c.id !== 'tous').map(cat => (
@@ -1276,10 +1276,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     </div>
 
                     {/* Products Table */}
-                    <div className="bg-white rounded-xl border border-[#E8E2D8] overflow-hidden shadow-xs">
+                    <div className="bg-[#EFECE6] rounded-xl border border-[#CFCAC0] overflow-hidden shadow-xs">
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-[#FAF8F5] border-b border-[#E8E2D8] text-[#78716C] uppercase font-semibold">
+                          <thead className="bg-[#E5E2DC] border-b border-[#CFCAC0] text-[#5E5953] uppercase font-semibold">
                             <tr>
                               <th className="py-3.5 px-4">Photo</th>
                               <th className="py-3.5 px-4">Titre & Référence</th>
@@ -1289,10 +1289,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               <th className="py-3.5 px-4 text-right">Actions</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#E8E2D8]">
+                          <tbody className="divide-y divide-[#CFCAC0]">
                             {filteredProducts.length === 0 ? (
                               <tr>
-                                <td colSpan={6} className="py-10 text-center text-[#78716C]">
+                                <td colSpan={6} className="py-10 text-center text-[#5E5953]">
                                   Aucun article trouvé correspondant à vos critères de recherche.
                                 </td>
                               </tr>
@@ -1310,14 +1310,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                   id={`admin-product-row-${item.id}`}
                                   className={`scroll-mt-24 transition-colors duration-500 ${
                                     highlightedProductId === item.id
-                                      ? 'bg-[#FAF2E8] ring-2 ring-inset ring-[#9C5432]/40'
+                                      ? 'bg-[#E9DFD4] ring-2 ring-inset ring-[#9C5432]/40'
                                       : item.hidden
-                                      ? 'bg-[#FAF8F5]/60 opacity-75 hover:opacity-100'
-                                      : 'hover:bg-[#FAF8F5]/80'
+                                      ? 'bg-[#E5E2DC]/60 opacity-75 hover:opacity-100'
+                                      : 'hover:bg-[#E5E2DC]/80'
                                   }`}
                                 >
                                   <td className="py-3 px-4">
-                                    <div className="relative w-14 h-12 rounded-lg overflow-hidden border border-[#E8E2D8] bg-[#FAF8F5]">
+                                    <div className="relative w-14 h-12 rounded-lg overflow-hidden border border-[#CFCAC0] bg-[#E5E2DC]">
                                       <img
                                         src={item.images?.[0] || '/assets/images/hero_decor_home_salon_1793732697943.jpg'}
                                         alt={item.title}
@@ -1337,16 +1337,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     </div>
                                     <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                                       {item.reference ? (
-                                        <span className="text-[11px] font-mono text-[#78716C]">
+                                        <span className="text-[11px] font-mono text-[#5E5953]">
                                           {item.reference}
                                         </span>
                                       ) : (
-                                        <span className="text-[11px] text-[#A8A29E] italic">
+                                        <span className="text-[11px] text-[#6E6963] italic">
                                           Sans réf.
                                         </span>
                                       )}
                                       {item.badge && item.badge !== 'aucun' && (
-                                        <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.2 bg-[#FAF8F5] border border-[#D6CEBE] text-[#9C5432] rounded font-semibold">
+                                        <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.2 bg-[#E5E2DC] border border-[#BDB7AC] text-[#9C5432] rounded font-semibold">
                                           {item.badge}
                                         </span>
                                       )}
@@ -1357,14 +1357,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                       )}
                                     </div>
                                   </td>
-                                  <td className="py-3 px-4 text-[#57534E] capitalize">
+                                  <td className="py-3 px-4 text-[#44403C] capitalize">
                                     {item.category.replace('-', ' ')}
                                   </td>
                                   <td className="py-3 px-4 font-mono font-medium text-[#1C1917]">
                                     {item.price > 0 ? (
                                       `${new Intl.NumberFormat('fr-FR').format(item.price)} DZD`
                                     ) : (
-                                      <span className="text-[#78716C] italic font-sans font-normal">Sur demande</span>
+                                      <span className="text-[#5E5953] italic font-sans font-normal">Sur demande</span>
                                     )}
                                   </td>
                                   <td className="py-3 px-4">
@@ -1394,7 +1394,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     <div className="inline-flex items-center gap-2">
                                       <button
                                         onClick={() => startEditProduct(item)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1C1917] bg-white hover:bg-[#FAF8F5] border border-[#D6CEBE] rounded-md transition-colors cursor-pointer shadow-2xs"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1C1917] bg-[#EFECE6] hover:bg-[#E5E2DC] border border-[#BDB7AC] rounded-md transition-colors cursor-pointer shadow-2xs"
                                         title="Modifier cette pièce et ses photos"
                                       >
                                         <Edit3 className="w-3.5 h-3.5 text-[#9C5432]" />
@@ -1421,9 +1421,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </div>
                 ) : (
                   /* PRODUCT EDIT / ADD FORM */
-                  <div id="admin-product-form" className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E8E2D8] shadow-sm max-w-4xl mx-auto space-y-8">
+                  <div id="admin-product-form" className="bg-[#EFECE6] p-6 sm:p-8 rounded-2xl border border-[#CFCAC0] shadow-sm max-w-4xl mx-auto space-y-8">
                     
-                    <div className="flex items-center justify-between pb-6 border-b border-[#E8E2D8]">
+                    <div className="flex items-center justify-between pb-6 border-b border-[#CFCAC0]">
                       <div>
                         <span className="text-xs uppercase tracking-wider font-semibold text-[#9C5432]">
                           {isAddingNew ? 'Nouvelle Fiche Article' : 'Édition de Pièce'}
@@ -1435,7 +1435,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       <button
                         type="button"
                         onClick={cancelProductForm}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#78716C] hover:text-[#1C1917] bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#E8E2D8] rounded-md transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#5E5953] hover:text-[#1C1917] bg-[#E5E2DC] hover:bg-[#D8D4CC] border border-[#CFCAC0] rounded-md transition-colors cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span>Retour au catalogue</span>
@@ -1455,13 +1455,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       />
 
                       {/* PHOTO UPLOADER BOX (Native PC / Mobile File Upload) */}
-                      <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8] space-y-4">
+                      <div className="p-6 bg-[#E5E2DC] rounded-xl border border-[#CFCAC0] space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <label className="text-xs font-bold text-[#1C1917] uppercase tracking-wider flex items-center gap-2">
                             <ImageIcon className="w-4 h-4 text-[#9C5432]" />
                             <span>Photos de la Pièce ({productForm.images?.length || 0} photo(s))</span>
                           </label>
-                          <span className="text-[11px] text-[#78716C]">
+                          <span className="text-[11px] text-[#5E5953]">
                             La 1ère photo avec l'étoile est la photo principale du catalogue
                           </span>
                         </div>
@@ -1474,7 +1474,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           className={`p-8 border-2 border-dashed rounded-xl text-center transition-all cursor-pointer ${
                             isDragging
                               ? 'border-[#9C5432] bg-[#9C5432]/5'
-                              : 'border-[#D6CEBE] hover:border-[#9C5432] bg-white'
+                              : 'border-[#BDB7AC] hover:border-[#9C5432] bg-[#EFECE6]'
                           }`}
                           onClick={() => fileInputRef.current?.click()}
                         >
@@ -1487,14 +1487,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             </div>
                           ) : (
                             <div className="space-y-3">
-                              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] text-[#9C5432] mx-auto flex items-center justify-center shadow-sm border border-[#E8E2D8]">
+                              <div className="w-12 h-12 rounded-full bg-[#E5E2DC] text-[#9C5432] mx-auto flex items-center justify-center shadow-sm border border-[#CFCAC0]">
                                 <Upload className="w-6 h-6" />
                               </div>
                               <div>
                                 <p className="text-sm font-semibold text-[#1C1917]">
                                   Cliquez pour sélectionner des photos depuis votre ordinateur ou smartphone
                                 </p>
-                                <p className="text-xs text-[#78716C] mt-1">
+                                <p className="text-xs text-[#5E5953] mt-1">
                                   Ou glissez vos images directement ici (JPG, PNG, WebP)
                                 </p>
                               </div>
@@ -1518,7 +1518,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowUrlInput(!showUrlInput)}
-                            className="text-xs text-[#78716C] hover:text-[#1C1917] underline flex items-center gap-1 cursor-pointer"
+                            className="text-xs text-[#5E5953] hover:text-[#1C1917] underline flex items-center gap-1 cursor-pointer"
                           >
                             <LinkIcon className="w-3 h-3" />
                             <span>{showUrlInput ? "Masquer l'ajout par URL" : "Ou ajouter une photo par lien web (optionnel)"}</span>
@@ -1531,12 +1531,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                 value={newImageUrl}
                                 onChange={(e) => setNewImageUrl(e.target.value)}
                                 placeholder="Collez l'adresse URL de l'image (https://...)"
-                                className="flex-1 px-3 py-2 text-xs bg-white border border-[#E8E2D8] rounded-md focus:border-[#9C5432] focus:outline-none"
+                                className="flex-1 px-3 py-2 text-xs bg-[#EFECE6] border border-[#CFCAC0] rounded-md focus:border-[#9C5432] focus:outline-none"
                               />
                               <button
                                 type="button"
                                 onClick={handleAddImageUrl}
-                                className="px-4 py-2 bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#E8E2D8] text-xs font-semibold rounded-md transition-colors cursor-pointer"
+                                className="px-4 py-2 bg-[#E5E2DC] hover:bg-[#D8D4CC] border border-[#CFCAC0] text-xs font-semibold rounded-md transition-colors cursor-pointer"
                               >
                                 Ajouter
                               </button>
@@ -1547,15 +1547,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         {/* Thumbnails Gallery */}
                         {productForm.images && productForm.images.length > 0 ? (
                           <div className="space-y-2 pt-2">
-                            <span className="text-[11px] font-semibold text-[#57534E] uppercase tracking-wider block">
+                            <span className="text-[11px] font-semibold text-[#44403C] uppercase tracking-wider block">
                               Photos enregistrées pour cet article ({productForm.images.length}) :
                             </span>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                               {productForm.images.map((url, idx) => (
                                 <div 
                                   key={idx} 
-                                  className={`relative group rounded-xl overflow-hidden border-2 aspect-[4/3] bg-white transition-all shadow-sm ${
-                                    idx === 0 ? 'border-[#9C5432] ring-2 ring-[#9C5432]/20' : 'border-[#E8E2D8]'
+                                  className={`relative group rounded-xl overflow-hidden border-2 aspect-[4/3] bg-[#EFECE6] transition-all shadow-sm ${
+                                    idx === 0 ? 'border-[#9C5432] ring-2 ring-[#9C5432]/20' : 'border-[#CFCAC0]'
                                   }`}
                                 >
                                   <img
@@ -1595,7 +1595,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             </div>
                           </div>
                         ) : (
-                          <div className="p-4 bg-white rounded-lg border border-dashed border-[#D6CEBE] text-center text-xs text-[#78716C]">
+                          <div className="p-4 bg-[#EFECE6] rounded-lg border border-dashed border-[#BDB7AC] text-center text-xs text-[#5E5953]">
                             Aucune photo pour l'instant. Ajoutez au moins une photo pour présenter cette pièce.
                           </div>
                         )}
@@ -1614,7 +1614,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             maxLength={150}
                             value={productForm.title || ''}
                             onChange={(e) => setProductForm({ ...productForm, title: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             placeholder="ex: Lampadaire Sculptural en Plâtre 'Lumen Arch'"
                           />
                         </div>
@@ -1626,7 +1626,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           <select
                             value={productForm.category || 'luminaires'}
                             onChange={(e) => setProductForm({ ...productForm, category: e.target.value as Category })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none cursor-pointer"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none cursor-pointer"
                           >
                             {CATEGORIES.filter(c => c.id !== 'tous').map(cat => (
                               <option key={cat.id} value={cat.id}>{cat.label}</option>
@@ -1648,7 +1648,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                 price: e.target.value === '' ? undefined : Number(e.target.value),
                               })
                             }
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
                             placeholder="ex: 25000 (laisser vide si sur demande)"
                           />
                         </div>
@@ -1662,7 +1662,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             maxLength={40}
                             value={productForm.reference || ''}
                             onChange={(e) => setProductForm({ ...productForm, reference: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
                             placeholder="ex: DH-LUM-01"
                           />
                         </div>
@@ -1674,7 +1674,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           <select
                             value={productForm.badge || 'aucun'}
                             onChange={(e) => setProductForm({ ...productForm, badge: e.target.value as BadgeType })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none cursor-pointer"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none cursor-pointer"
                           >
                             <option value="aucun">Aucun badge</option>
                             <option value="nouveaute">Nouveauté</option>
@@ -1691,7 +1691,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             type="text"
                             value={productForm.dimensions || ''}
                             onChange={(e) => setProductForm({ ...productForm, dimensions: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             placeholder="ex: H 175 cm × L 52 cm × P 40 cm"
                           />
                         </div>
@@ -1704,7 +1704,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             type="text"
                             value={productForm.material || ''}
                             onChange={(e) => setProductForm({ ...productForm, material: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             placeholder="ex: Travertin romain beige adouci & laiton brossé"
                           />
                         </div>
@@ -1717,7 +1717,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             rows={4}
                             value={productForm.description || ''}
                             onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             placeholder="Décrivez l'esprit de l'objet, le toucher de la matière et les accords recommandés..."
                           />
                         </div>
@@ -1730,7 +1730,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             type="url"
                             value={productForm.instagramReelUrl || ''}
                             onChange={(e) => setProductForm({ ...productForm, instagramReelUrl: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             placeholder="https://instagram.com/reel/..."
                           />
                         </div>
@@ -1743,12 +1743,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             type="url"
                             value={productForm.tiktokVideoUrl || ''}
                             onChange={(e) => setProductForm({ ...productForm, tiktokVideoUrl: e.target.value })}
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             placeholder="https://tiktok.com/@.../video/..."
                           />
                         </div>
 
-                        <div className="sm:col-span-2 space-y-2.5 p-4 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8]">
+                        <div className="sm:col-span-2 space-y-2.5 p-4 bg-[#E5E2DC] rounded-xl border border-[#CFCAC0]">
                           <label className="text-xs font-semibold text-[#1C1917] uppercase tracking-wider block">
                             Disponibilité & Visibilité au Showroom
                           </label>
@@ -1759,7 +1759,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                                 !productForm.hidden && (productForm.inStock ?? true)
                                   ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500'
-                                  : 'bg-white border-[#E8E2D8] text-[#57534E] hover:border-[#D6CEBE]'
+                                  : 'bg-[#EFECE6] border-[#CFCAC0] text-[#44403C] hover:border-[#BDB7AC]'
                               }`}
                             >
                               <div className="text-xs font-bold">✓ En Stock</div>
@@ -1774,7 +1774,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                                 !productForm.hidden && productForm.inStock === false
                                   ? 'bg-amber-50 border-amber-500 text-amber-900 ring-1 ring-amber-500'
-                                  : 'bg-white border-[#E8E2D8] text-[#57534E] hover:border-[#D6CEBE]'
+                                  : 'bg-[#EFECE6] border-[#CFCAC0] text-[#44403C] hover:border-[#BDB7AC]'
                               }`}
                             >
                               <div className="text-xs font-bold">⏳ Sur Commande</div>
@@ -1789,7 +1789,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                                 productForm.hidden
                                   ? 'bg-stone-200/80 border-stone-600 text-stone-900 ring-1 ring-stone-600'
-                                  : 'bg-white border-[#E8E2D8] text-[#57534E] hover:border-[#D6CEBE]'
+                                  : 'bg-[#EFECE6] border-[#CFCAC0] text-[#44403C] hover:border-[#BDB7AC]'
                               }`}
                             >
                               <div className="text-xs font-bold">Masqué aux Visiteurs</div>
@@ -1802,11 +1802,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                       </div>
 
-                      <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#E8E2D8]">
+                      <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#CFCAC0]">
                         <button
                           type="button"
                           onClick={cancelProductForm}
-                          className="px-5 py-2.5 text-xs font-medium text-[#78716C] hover:text-[#1C1917] transition-colors cursor-pointer"
+                          className="px-5 py-2.5 text-xs font-medium text-[#5E5953] hover:text-[#1C1917] transition-colors cursor-pointer"
                         >
                           Annuler
                         </button>
@@ -1831,7 +1831,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 {!isAddingLookbook && !editingLookbook ? (
                   <div className="space-y-6">
                     {/* Header banner */}
-                    <div className="bg-white p-6 rounded-2xl border border-[#E8E2D8] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="bg-[#EFECE6] p-6 rounded-2xl border border-[#CFCAC0] flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
                         <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#9C5432] font-semibold">
                           <Sparkles className="w-3.5 h-3.5" />
@@ -1840,7 +1840,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         <h2 className="font-serif text-2xl font-bold text-[#1C1917] mt-1">
                           Gestion des Lookbooks Décor Home
                         </h2>
-                        <p className="text-xs text-[#78716C] mt-1 max-w-2xl leading-relaxed">
+                        <p className="text-xs text-[#5E5953] mt-1 max-w-2xl leading-relaxed">
                           Chaque Lookbook présente une mise en scène photographique de votre showroom ou de vos réalisations. Vous pouvez y épingler des pastilles interactives « Shop the Look » directement sur les objets visibles dans la photo pour renvoyer vos clients vers la fiche du produit correspondant !
                         </p>
                       </div>
@@ -1864,7 +1864,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         return (
                           <div
                             key={scene.id}
-                            className="bg-white rounded-2xl border border-[#E8E2D8] overflow-hidden shadow-xs flex flex-col group hover:border-[#9C5432] transition-colors"
+                            className="bg-[#EFECE6] rounded-2xl border border-[#CFCAC0] overflow-hidden shadow-xs flex flex-col group hover:border-[#9C5432] transition-colors"
                           >
                             {/* Visual Preview */}
                             <div className="relative aspect-[16/10] bg-[#1C1917] overflow-hidden">
@@ -1891,13 +1891,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             {/* Details & Tagged Items */}
                             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                               <div>
-                                <p className="text-xs text-[#78716C] line-clamp-2 leading-relaxed">
+                                <p className="text-xs text-[#5E5953] line-clamp-2 leading-relaxed">
                                   {scene.description}
                                 </p>
 
                                 {/* Tagged Products */}
                                 <div className="mt-3">
-                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#57534E] block mb-1.5">
+                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#44403C] block mb-1.5">
                                     Articles du Catalogue Associés ({sceneProducts.length}) :
                                   </span>
                                   <div className="flex flex-wrap gap-1.5">
@@ -1905,7 +1905,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                       sceneProducts.map((p) => (
                                         <span
                                           key={p.id}
-                                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF8F5] border border-[#E8E2D8] rounded-md text-[11px] text-[#1C1917]"
+                                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#E5E2DC] border border-[#CFCAC0] rounded-md text-[11px] text-[#1C1917]"
                                         >
                                           {p.images?.[0] && (
                                             <img
@@ -1918,7 +1918,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                         </span>
                                       ))
                                     ) : (
-                                      <span className="text-[11px] text-[#A8A29E] italic">
+                                      <span className="text-[11px] text-[#6E6963] italic">
                                         Aucun produit lié pour le moment
                                       </span>
                                     )}
@@ -1927,10 +1927,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               </div>
 
                               {/* Action Buttons */}
-                              <div className="pt-4 border-t border-[#E8E2D8] flex items-center justify-between gap-3">
+                              <div className="pt-4 border-t border-[#CFCAC0] flex items-center justify-between gap-3">
                                 <button
                                   onClick={() => startEditLookbook(scene)}
-                                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#1C1917] bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#D6CEBE] rounded-lg transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#1C1917] bg-[#E5E2DC] hover:bg-[#D8D4CC] border border-[#BDB7AC] rounded-lg transition-colors cursor-pointer"
                                 >
                                   <Edit3 className="w-3.5 h-3.5 text-[#9C5432]" />
                                   <span>Modifier l'Ambiance</span>
@@ -1953,8 +1953,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </div>
                 ) : (
                   /* LOOKBOOK CREATE / EDIT FORM */
-                  <div id="admin-lookbook-form" className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E8E2D8] shadow-sm max-w-4xl mx-auto space-y-8">
-                    <div className="flex items-center justify-between pb-4 border-b border-[#E8E2D8]">
+                  <div id="admin-lookbook-form" className="bg-[#EFECE6] p-6 sm:p-8 rounded-2xl border border-[#CFCAC0] shadow-sm max-w-4xl mx-auto space-y-8">
+                    <div className="flex items-center justify-between pb-4 border-b border-[#CFCAC0]">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-widest text-[#9C5432]">
                           Mise en Scène Showroom
@@ -1970,7 +1970,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           setIsAddingLookbook(false);
                           setEditingLookbook(null);
                         }}
-                        className="text-xs text-[#78716C] hover:text-[#1C1917] px-3 py-1.5 border border-[#E8E2D8] rounded-md transition-colors cursor-pointer"
+                        className="text-xs text-[#5E5953] hover:text-[#1C1917] px-3 py-1.5 border border-[#CFCAC0] rounded-md transition-colors cursor-pointer"
                       >
                         Annuler
                       </button>
@@ -1994,7 +1994,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               onChange={(e) => setLookbookForm({ ...lookbookForm, title: e.target.value })}
                               placeholder="ex: Salon Contemporain & Chêne Massif"
                               required
-                              className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                              className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             />
                           </div>
 
@@ -2007,7 +2007,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               value={lookbookForm.subtitle || ''}
                               onChange={(e) => setLookbookForm({ ...lookbookForm, subtitle: e.target.value })}
                               placeholder="ex: Équilibre entre minimalisme et sérénité méditerranéenne"
-                              className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                              className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                             />
                           </div>
                         </div>
@@ -2021,13 +2021,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             value={lookbookForm.description || ''}
                             onChange={(e) => setLookbookForm({ ...lookbookForm, description: e.target.value })}
                             placeholder="Décrivez l'esprit de cette pièce, les jeux de lumière, les associations de matières..."
-                            className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none resize-none"
+                            className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none resize-none"
                           />
                         </div>
                       </div>
 
                       {/* Section 2: Photo de la Scène */}
-                      <div className="space-y-4 pt-4 border-t border-[#E8E2D8]">
+                      <div className="space-y-4 pt-4 border-t border-[#CFCAC0]">
                         <div className="flex items-center justify-between">
                           <h3 className="text-xs font-bold uppercase tracking-wider text-[#9C5432]">
                             2. Photo Haute Définition de la Pièce *
@@ -2035,20 +2035,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowLookbookUrlInput(!showLookbookUrlInput)}
-                            className="text-[11px] text-[#78716C] hover:text-[#1C1917] underline cursor-pointer"
+                            className="text-[11px] text-[#5E5953] hover:text-[#1C1917] underline cursor-pointer"
                           >
                             {showLookbookUrlInput ? 'Masquer lien web' : 'Ou coller une URL d\'image'}
                           </button>
                         </div>
 
                         {showLookbookUrlInput && (
-                          <div className="p-3 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8] flex gap-2">
+                          <div className="p-3 bg-[#E5E2DC] rounded-xl border border-[#CFCAC0] flex gap-2">
                             <input
                               type="url"
                               value={lookbookUrlInput}
                               onChange={(e) => setLookbookUrlInput(e.target.value)}
                               placeholder="https://images.unsplash.com/photo-..."
-                              className="flex-1 px-3 py-2 text-xs bg-white border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432]"
+                              className="flex-1 px-3 py-2 text-xs bg-[#EFECE6] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432]"
                             />
                             <button
                               type="button"
@@ -2072,10 +2072,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         {/* Drag and Drop / Upload Button */}
                         <div
                           onClick={() => lookbookFileInputRef.current?.click()}
-                          className="border-2 border-dashed border-[#D6CEBE] hover:border-[#9C5432] bg-[#FAF8F5] hover:bg-[#FAF8F5]/80 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-colors"
+                          className="border-2 border-dashed border-[#BDB7AC] hover:border-[#9C5432] bg-[#E5E2DC] hover:bg-[#E5E2DC]/80 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-colors"
                         >
                           <div className="flex flex-col items-center justify-center space-y-3">
-                            <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-[#E8E2D8] flex items-center justify-center text-[#9C5432]">
+                            <div className="w-12 h-12 rounded-full bg-[#EFECE6] shadow-sm border border-[#CFCAC0] flex items-center justify-center text-[#9C5432]">
                               {isProcessingLookbookImage ? (
                                 <Loader2 className="w-6 h-6 animate-spin" />
                               ) : (
@@ -2086,7 +2086,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               <p className="text-xs sm:text-sm font-semibold text-[#1C1917]">
                                 Importer la photo de la scène depuis votre PC ou Mobile
                               </p>
-                              <p className="text-[11px] text-[#78716C] mt-1">
+                              <p className="text-[11px] text-[#5E5953] mt-1">
                                 JPG, PNG ou WEBP · Compression automatique haute fidélité
                               </p>
                             </div>
@@ -2110,7 +2110,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                             <div
                               onClick={handleLookbookImageClick}
-                              className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#1C1917] border border-[#E8E2D8] cursor-crosshair group shadow-inner"
+                              className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#1C1917] border border-[#CFCAC0] cursor-crosshair group shadow-inner"
                               title="Cliquez n'importe où sur l'image pour placer une pastille"
                             >
                               <img
@@ -2130,7 +2130,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     className="absolute -translate-x-1/2 -translate-y-1/2 z-20 group/pin"
                                     onClick={(e) => e.stopPropagation()}
                                   >
-                                    <div className="w-7 h-7 rounded-full bg-white text-[#9C5432] shadow-lg flex items-center justify-center border-2 border-[#9C5432] font-bold text-xs">
+                                    <div className="w-7 h-7 rounded-full bg-[#EFECE6] text-[#9C5432] shadow-lg flex items-center justify-center border-2 border-[#9C5432] font-bold text-xs">
                                       <Tag className="w-3.5 h-3.5" />
                                     </div>
                                     <div
@@ -2176,7 +2176,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => setPendingHotspotPos(null)}
-                                    className="text-xs text-[#78716C] hover:text-rose-600"
+                                    className="text-xs text-[#5E5953] hover:text-rose-600"
                                   >
                                     Annuler ce point
                                   </button>
@@ -2184,7 +2184,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                   <div className="space-y-1">
-                                    <label className="text-[11px] font-semibold text-[#57534E]">
+                                    <label className="text-[11px] font-semibold text-[#44403C]">
                                       Associer à une pièce du catalogue *
                                     </label>
                                     <select
@@ -2196,7 +2196,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                           setHotspotCustomLabel(p.title);
                                         }
                                       }}
-                                      className="w-full px-3 py-2 text-xs bg-white border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432]"
+                                      className="w-full px-3 py-2 text-xs bg-[#EFECE6] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432]"
                                     >
                                       <option value="">Sélectionner un produit...</option>
                                       {products.map((p) => (
@@ -2210,7 +2210,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                   </div>
 
                                   <div className="space-y-1">
-                                    <label className="text-[11px] font-semibold text-[#57534E]">
+                                    <label className="text-[11px] font-semibold text-[#44403C]">
                                       Libellé affiché sur la pastille
                                     </label>
                                     <input
@@ -2218,7 +2218,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                       value={hotspotCustomLabel}
                                       onChange={(e) => setHotspotCustomLabel(e.target.value)}
                                       placeholder="ex: Vase Galet Zen en Grès"
-                                      className="w-full px-3 py-2 text-xs bg-white border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432]"
+                                      className="w-full px-3 py-2 text-xs bg-[#EFECE6] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432]"
                                     />
                                   </div>
                                 </div>
@@ -2238,7 +2238,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             {/* List of Current Hotspots */}
                             {(lookbookForm.hotspots || []).length > 0 && (
                               <div className="space-y-2 pt-2">
-                                <span className="text-xs font-semibold text-[#57534E] block">
+                                <span className="text-xs font-semibold text-[#44403C] block">
                                   Pastilles actives sur cette scène ({(lookbookForm.hotspots || []).length}) :
                                 </span>
                                 <div className="space-y-1.5">
@@ -2247,17 +2247,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     return (
                                       <div
                                         key={hs.id}
-                                        className="flex items-center justify-between p-2.5 bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg text-xs"
+                                        className="flex items-center justify-between p-2.5 bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg text-xs"
                                       >
                                         <div className="flex items-center gap-2.5 overflow-hidden">
                                           <Tag className="w-3.5 h-3.5 text-[#9C5432] shrink-0" />
                                           <span className="font-medium text-[#1C1917] truncate">{hs.label}</span>
                                           {linkedProd && linkedProd.price > 0 && (
-                                            <span className="text-[11px] text-[#78716C] font-mono shrink-0">
+                                            <span className="text-[11px] text-[#5E5953] font-mono shrink-0">
                                               ({new Intl.NumberFormat('fr-FR').format(linkedProd.price)} DZD)
                                             </span>
                                           )}
-                                          <span className="text-[10px] text-[#A8A29E] shrink-0">
+                                          <span className="text-[10px] text-[#6E6963] shrink-0">
                                             [Pos: {hs.x}%, {hs.y}%]
                                           </span>
                                         </div>
@@ -2281,17 +2281,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       </div>
 
                       {/* Section 3: Produits Associés */}
-                      <div className="space-y-3 pt-4 border-t border-[#E8E2D8]">
+                      <div className="space-y-3 pt-4 border-t border-[#CFCAC0]">
                         <div>
                           <h3 className="text-xs font-bold uppercase tracking-wider text-[#9C5432]">
                             3. Pièces du Showroom Associées à cette Ambiance
                           </h3>
-                          <p className="text-[11px] text-[#78716C] mt-0.5">
+                          <p className="text-[11px] text-[#5E5953] mt-0.5">
                             Cochez les produits qui composent cette mise en scène. Ils apparaîtront dans la colonne « Objets de la Scène » sur le site.
                           </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto p-2 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto p-2 bg-[#E5E2DC] rounded-xl border border-[#CFCAC0]">
                           {products.map((p) => {
                             const isSelected = (lookbookForm.productIds || []).includes(p.id);
                             return (
@@ -2300,8 +2300,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                 onClick={() => handleToggleLookbookProduct(p.id)}
                                 className={`p-2.5 rounded-lg border text-xs flex items-center gap-2.5 cursor-pointer transition-all ${
                                   isSelected
-                                    ? 'bg-white border-[#9C5432] shadow-xs'
-                                    : 'bg-white/60 border-transparent hover:border-[#D6CEBE]'
+                                    ? 'bg-[#EFECE6] border-[#9C5432] shadow-xs'
+                                    : 'bg-[#EFECE6]/60 border-transparent hover:border-[#BDB7AC]'
                                 }`}
                               >
                                 <input
@@ -2314,12 +2314,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                   <img
                                     src={p.images[0]}
                                     alt=""
-                                    className="w-8 h-8 rounded object-cover bg-[#FAF8F5] shrink-0"
+                                    className="w-8 h-8 rounded object-cover bg-[#E5E2DC] shrink-0"
                                   />
                                 )}
                                 <div className="overflow-hidden">
                                   <p className="font-medium text-[#1C1917] truncate">{p.title}</p>
-                                  <p className="text-[10px] text-[#78716C] font-mono">
+                                  <p className="text-[10px] text-[#5E5953] font-mono">
                                     {p.price > 0 ? `${new Intl.NumberFormat('fr-FR').format(p.price)} DZD` : 'Sur demande'}
                                   </p>
                                 </div>
@@ -2330,14 +2330,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       </div>
 
                       {/* Form Submit & Cancel */}
-                      <div className="pt-6 border-t border-[#E8E2D8] flex items-center justify-between">
+                      <div className="pt-6 border-t border-[#CFCAC0] flex items-center justify-between">
                         <button
                           type="button"
                           onClick={() => {
                             setIsAddingLookbook(false);
                             setEditingLookbook(null);
                           }}
-                          className="px-5 py-2.5 text-xs font-semibold text-[#57534E] hover:text-[#1C1917] border border-[#D6CEBE] rounded-lg transition-colors cursor-pointer"
+                          className="px-5 py-2.5 text-xs font-semibold text-[#44403C] hover:text-[#1C1917] border border-[#BDB7AC] rounded-lg transition-colors cursor-pointer"
                         >
                           Annuler
                         </button>
@@ -2359,12 +2359,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
             {/* TAB 2: STORE SETTINGS & SOCIAL LINKS */}
             {activeTab === 'settings' && (
-              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E8E2D8] shadow-sm max-w-4xl mx-auto space-y-6">
+              <div className="bg-[#EFECE6] p-6 sm:p-8 rounded-2xl border border-[#CFCAC0] shadow-sm max-w-4xl mx-auto space-y-6">
                 <div>
                   <h2 className="font-serif text-2xl font-bold text-[#1C1917]">
                     Coordonnées du Showroom & Réseaux Sociaux
                   </h2>
-                  <p className="text-xs text-[#78716C] mt-1">
+                  <p className="text-xs text-[#5E5953] mt-1">
                     Ces données personnalisent les coordonnées visibles par vos clients sur les boutons WhatsApp, Instagram, TikTok et Google Maps.
                   </p>
                 </div>
@@ -2380,7 +2380,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="text"
                         value={settingsForm.storeName}
                         onChange={(e) => setSettingsForm({ ...settingsForm, storeName: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2392,7 +2392,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="text"
                         value={settingsForm.whatsappNumber}
                         onChange={(e) => setSettingsForm({ ...settingsForm, whatsappNumber: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none font-mono"
                         placeholder="213550123456"
                       />
                     </div>
@@ -2405,7 +2405,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="text"
                         value={settingsForm.phone}
                         onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2417,7 +2417,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="url"
                         value={settingsForm.instagramUrl}
                         onChange={(e) => setSettingsForm({ ...settingsForm, instagramUrl: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2429,7 +2429,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="url"
                         value={settingsForm.tiktokUrl}
                         onChange={(e) => setSettingsForm({ ...settingsForm, tiktokUrl: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2441,7 +2441,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="url"
                         value={settingsForm.googleMapsUrl}
                         onChange={(e) => setSettingsForm({ ...settingsForm, googleMapsUrl: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2453,7 +2453,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="text"
                         value={settingsForm.address}
                         onChange={(e) => setSettingsForm({ ...settingsForm, address: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2465,7 +2465,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="text"
                         value={settingsForm.hoursWeekday}
                         onChange={(e) => setSettingsForm({ ...settingsForm, hoursWeekday: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
@@ -2477,26 +2477,26 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         type="text"
                         value={settingsForm.hoursWeekend}
                         onChange={(e) => setSettingsForm({ ...settingsForm, hoursWeekend: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-[#FAF8F5] border border-[#E8E2D8] rounded-lg focus:border-[#9C5432] focus:outline-none"
+                        className="w-full px-4 py-2.5 text-sm bg-[#E5E2DC] border border-[#CFCAC0] rounded-lg focus:border-[#9C5432] focus:outline-none"
                       />
                     </div>
 
                   </div>
 
                   {/* Site Visuals: Showroom & Hero Background Images */}
-                  <div className="pt-6 border-t border-[#E8E2D8] space-y-5">
+                  <div className="pt-6 border-t border-[#CFCAC0] space-y-5">
                     <div>
                       <h3 className="font-serif text-lg font-bold text-[#1C1917]">
                         Images d'Arrière-Plan du Site
                       </h3>
-                      <p className="text-xs text-[#78716C] mt-0.5">
+                      <p className="text-xs text-[#5E5953] mt-0.5">
                         Personnalisez la photo affichée dans « Showroom Décor Home Béjaïa » et la bannière principale d'accueil depuis votre ordinateur ou téléphone.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Showroom Section Image */}
-                      <div className="p-4 rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] space-y-3">
+                      <div className="p-4 rounded-xl border border-[#CFCAC0] bg-[#E5E2DC] space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-semibold text-[#1C1917] uppercase tracking-wider">
                             Photo Showroom Béjaïa
@@ -2504,13 +2504,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           <button
                             type="button"
                             onClick={() => setSettingsForm({ ...settingsForm, showroomImage: '/assets/images/hero_decor_home_salon_1793732697943.jpg' })}
-                            className="text-[11px] text-[#78716C] hover:text-[#1C1917] underline cursor-pointer"
+                            className="text-[11px] text-[#5E5953] hover:text-[#1C1917] underline cursor-pointer"
                           >
                             Image par défaut
                           </button>
                         </div>
 
-                        <div className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#E8E2D8] bg-[#1C1917]">
+                        <div className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#CFCAC0] bg-[#1C1917]">
                           <img
                             src={(settingsForm.showroomImage || '/assets/images/hero_decor_home_salon_1793732697943.jpg').replace('/src/assets/images/', '/assets/images/')}
                             alt="Aperçu Showroom Béjaïa"
@@ -2530,7 +2530,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           type="button"
                           onClick={() => showroomFileInputRef.current?.click()}
                           disabled={isProcessingSiteImage === 'showroom'}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-white hover:bg-[#EFECE6] border border-[#E8E2D8] text-xs font-semibold text-[#1C1917] rounded-lg transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#EFECE6] hover:bg-[#D8D4CC] border border-[#CFCAC0] text-xs font-semibold text-[#1C1917] rounded-lg transition-colors cursor-pointer"
                         >
                           {isProcessingSiteImage === 'showroom' ? (
                             <>
@@ -2547,7 +2547,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       </div>
 
                       {/* Hero Banner Image */}
-                      <div className="p-4 rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] space-y-3">
+                      <div className="p-4 rounded-xl border border-[#CFCAC0] bg-[#E5E2DC] space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-semibold text-[#1C1917] uppercase tracking-wider">
                             Photo Bannière d'Accueil
@@ -2555,13 +2555,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           <button
                             type="button"
                             onClick={() => setSettingsForm({ ...settingsForm, heroImage: '/assets/images/hero_decor_home_salon_1793732697943.jpg' })}
-                            className="text-[11px] text-[#78716C] hover:text-[#1C1917] underline cursor-pointer"
+                            className="text-[11px] text-[#5E5953] hover:text-[#1C1917] underline cursor-pointer"
                           >
                             Image par défaut
                           </button>
                         </div>
 
-                        <div className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#E8E2D8] bg-[#1C1917]">
+                        <div className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#CFCAC0] bg-[#1C1917]">
                           <img
                             src={(settingsForm.heroImage || '/assets/images/hero_decor_home_salon_1793732697943.jpg').replace('/src/assets/images/', '/assets/images/')}
                             alt="Aperçu Bannière d'Accueil"
@@ -2581,7 +2581,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           type="button"
                           onClick={() => heroFileInputRef.current?.click()}
                           disabled={isProcessingSiteImage === 'hero'}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-white hover:bg-[#EFECE6] border border-[#E8E2D8] text-xs font-semibold text-[#1C1917] rounded-lg transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#EFECE6] hover:bg-[#D8D4CC] border border-[#CFCAC0] text-xs font-semibold text-[#1C1917] rounded-lg transition-colors cursor-pointer"
                         >
                           {isProcessingSiteImage === 'hero' ? (
                             <>
@@ -2599,7 +2599,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-[#E8E2D8] flex justify-end">
+                  <div className="pt-6 border-t border-[#CFCAC0] flex justify-end">
                     <button
                       type="submit"
                       className="inline-flex items-center gap-2 px-7 py-3 bg-[#1C1917] hover:bg-[#9C5432] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shadow-md"
@@ -2614,18 +2614,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
             {/* TAB 3: SECURITY & MAINTENANCE */}
             {activeTab === 'reset' && (
-              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E8E2D8] shadow-sm max-w-3xl mx-auto space-y-6">
+              <div className="bg-[#EFECE6] p-6 sm:p-8 rounded-2xl border border-[#CFCAC0] shadow-sm max-w-3xl mx-auto space-y-6">
                 <div>
                   <h2 className="font-serif text-2xl font-bold text-[#1C1917]">
                     Sécurité & Maintenance du Catalogue
                   </h2>
-                  <p className="text-xs text-[#78716C] mt-1">
+                  <p className="text-xs text-[#5E5953] mt-1">
                     Gérez votre session active, modifiez votre mot de passe ou restaurez les données.
                   </p>
                 </div>
 
                 {/* Active Session / Switch User Card */}
-                <div className="p-5 rounded-xl border border-[#E8E2D8] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-5 rounded-xl border border-[#CFCAC0] bg-[#EFECE6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#9C5432]">
                       Compte actuellement connecté
@@ -2637,7 +2637,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FAF8F5] hover:bg-[#1C1917] hover:text-white text-[#1C1917] border border-[#D6CEBE] text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E5E2DC] hover:bg-[#1C1917] hover:text-white text-[#1C1917] border border-[#BDB7AC] text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shrink-0"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Se déconnecter / Changer d'utilisateur</span>
@@ -2647,17 +2647,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 {/* Change Admin Password Card */}
                 <form
                   onSubmit={handleUpdatePassword}
-                  className="p-6 rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] space-y-4"
+                  className="p-6 rounded-xl border border-[#CFCAC0] bg-[#E5E2DC] space-y-4"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-white border border-[#E8E2D8] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#EFECE6] border border-[#CFCAC0] flex items-center justify-center shrink-0">
                       <KeyRound className="w-4 h-4 text-[#9C5432]" />
                     </div>
                     <div>
                       <h3 className="text-xs font-bold text-[#1C1917] uppercase tracking-wide">
                         Changer mon Mot de Passe Administrateur
                       </h3>
-                      <p className="text-xs text-[#78716C] mt-0.5">
+                      <p className="text-xs text-[#5E5953] mt-0.5">
                         Le changement prend effet immédiatement sur tous vos appareils.
                       </p>
                     </div>
@@ -2665,7 +2665,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#44403C]">
                         Nouveau mot de passe (min. 6 caractères)
                       </label>
                       <div className="relative">
@@ -2677,12 +2677,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="Nouveau mot de passe"
-                          className="w-full px-3.5 py-2.5 pr-10 text-sm bg-white border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432]"
+                          className="w-full px-3.5 py-2.5 pr-10 text-sm bg-[#EFECE6] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432]"
                         />
                         <button
                           type="button"
                           onClick={() => setShowNewPassword((v) => !v)}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#78716C] hover:text-[#1C1917] p-1 cursor-pointer"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5E5953] hover:text-[#1C1917] p-1 cursor-pointer"
                           title={showNewPassword ? 'Masquer' : 'Afficher'}
                         >
                           {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -2691,7 +2691,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#44403C]">
                         Confirmer le mot de passe
                       </label>
                       <input
@@ -2702,7 +2702,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         value={confirmNewPassword}
                         onChange={(e) => setConfirmNewPassword(e.target.value)}
                         placeholder="Confirmez le mot de passe"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CEBE] rounded-lg focus:outline-none focus:border-[#9C5432]"
+                        className="w-full px-3.5 py-2.5 text-sm bg-[#EFECE6] border border-[#BDB7AC] rounded-lg focus:outline-none focus:border-[#9C5432]"
                       />
                     </div>
                   </div>
@@ -2757,11 +2757,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </button>
                 </div>
 
-                <div className="p-6 rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] space-y-2">
+                <div className="p-6 rounded-xl border border-[#CFCAC0] bg-[#E5E2DC] space-y-2">
                   <h3 className="text-xs font-bold text-[#1C1917] uppercase tracking-wide">
                     Stockage & Optimisation des Photos
                   </h3>
-                  <p className="text-xs text-[#78716C] leading-relaxed">
+                  <p className="text-xs text-[#5E5953] leading-relaxed">
                     Les images importées depuis votre téléphone ou PC sont automatiquement compressées et redimensionnées pour garantir des temps de chargement ultra-rapides sur mobile pour vos clients.
                   </p>
                 </div>
@@ -2774,7 +2774,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       </main>
 
       {/* Admin Page Footer */}
-      <footer className="mt-auto border-t border-[#E8E2D8] bg-white py-4 px-6 text-center text-xs text-[#78716C]">
+      <footer className="mt-auto border-t border-[#CFCAC0] bg-[#EFECE6] py-4 px-6 text-center text-xs text-[#5E5953]">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-7xl mx-auto">
           <span>Décor Home · Module d'Administration Dédié (Accès restreint)</span>
           <button

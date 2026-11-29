@@ -26,9 +26,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E2D8] transition-colors">
+    <header className="sticky top-0 z-40 bg-[#E5E2DC]/92 backdrop-blur-md border-b border-[#CFCAC0] transition-colors">
       {/* Editorial Announcement Banner */}
-      <div className="bg-[#1C1917] text-[#FAF8F5] text-[11px] sm:text-xs py-1.5 px-4 tracking-wider text-center flex items-center justify-between">
+      <div className="bg-[#1C1917] text-[#EFECE6] text-[11px] sm:text-xs py-1.5 px-4 tracking-wider text-center flex items-center justify-between">
         <span className="hidden sm:inline-block opacity-75">Boutique & Showroom d'Intérieur</span>
         <span className="mx-auto font-medium">{settings.hoursWeekday} · Visite privée & conseils sur rendez-vous</span>
         <div className="hidden sm:flex items-center gap-3 opacity-80">
@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Zone 2: 4-5 clean single-line navigation links */}
-          <nav className="hidden md:flex items-center gap-8 text-xs lg:text-sm font-medium tracking-wide uppercase text-[#57534E]">
+          <nav className="hidden md:flex items-center gap-8 text-xs lg:text-sm font-medium tracking-wide uppercase text-[#44403C]">
             <button
               onClick={() => handleNavClick('catalogue')}
               className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1"
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 sm:p-2 text-[#1C1917] hover:bg-[#EFECE6] rounded-md cursor-pointer"
+              className="md:hidden p-1.5 sm:p-2 text-[#1C1917] hover:bg-[#D8D4CC] rounded-md cursor-pointer"
               aria-label="Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -119,28 +119,28 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Mobile & Tablet Direct Quick-Navigation Strip (visible at top of page just like PC) */}
-      <nav className="md:hidden border-t border-[#E8E2D8]/80 bg-[#FAF8F5] px-3 py-2 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
+      <nav className="md:hidden border-t border-[#CFCAC0]/80 bg-[#E5E2DC] px-3 py-2 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
         <button
           onClick={() => handleNavClick('catalogue')}
-          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
           Collections
         </button>
         <button
           onClick={() => handleNavClick('lookbook')}
-          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
           Lookbook
         </button>
         <button
           onClick={() => handleNavClick('showroom')}
-          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
           Showroom
         </button>
         <button
           onClick={() => handleNavClick('contact')}
-          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[#44403C] hover:text-[#1C1917] hover:bg-[#D8D4CC] rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
           Contact
         </button>
@@ -148,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FAF8F5] border-b border-[#E8E2D8] px-6 py-6 space-y-5 animate-in fade-in duration-150">
+        <div className="md:hidden bg-[#E5E2DC] border-b border-[#CFCAC0] px-6 py-6 space-y-5 animate-in fade-in duration-150">
           <nav className="flex flex-col space-y-4 text-sm font-medium tracking-wider uppercase text-[#1C1917]">
             <button
               onClick={() => handleNavClick('accueil')}
@@ -182,15 +182,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </nav>
 
-          <div className="pt-4 border-t border-[#E8E2D8] space-y-3">
+          <div className="pt-4 border-t border-[#CFCAC0] space-y-3">
             <a
               href={`tel:${settings.phone}`}
-              className="flex items-center gap-3 text-xs text-[#57534E] hover:text-[#1C1917]"
+              className="flex items-center gap-3 text-xs text-[#44403C] hover:text-[#1C1917]"
             >
               <Phone className="w-4 h-4 text-[#9C5432]" />
               <span>{settings.phone}</span>
             </a>
-            <div className="flex items-center gap-4 text-xs font-medium text-[#78716C] pt-1">
+            <div className="flex items-center gap-4 text-xs font-medium text-[#5E5953] pt-1">
               <a
                 href={settings.instagramUrl}
                 target="_blank"

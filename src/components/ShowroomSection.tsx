@@ -22,7 +22,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
   )}`;
 
   return (
-    <section id="showroom" className="py-20 bg-[#FAF8F5] scroll-mt-20">
+    <section id="showroom" className="py-20 bg-[#E5E2DC] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* Section Title */}
@@ -33,7 +33,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1917] font-normal tracking-tight">
             Notre Showroom à Béjaïa
           </h2>
-          <p className="text-xs sm:text-sm text-[#78716C] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5E5953] leading-relaxed">
             Plus qu'un magasin, notre showroom est un sanctuaire d'inspiration où chaque matière peut être touchée, comparée et mise en scène sous une lumière naturelle soignée.
           </p>
         </div>
@@ -42,7 +42,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Practical Info & Opening Hours (5 cols) */}
-          <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-[#E8E2D8] shadow-sm flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-5 bg-[#EFECE6] rounded-2xl p-6 sm:p-8 border border-[#CFCAC0] shadow-sm flex flex-col justify-between space-y-8">
             
             <div className="space-y-6">
               <div className="space-y-2">
@@ -56,17 +56,17 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
 
               {/* Physical Address */}
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-[#FAF8F5] text-[#9C5432] shrink-0 border border-[#E8E2D8]">
+                <div className="p-3 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0 border border-[#CFCAC0]">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1C1917]">
                     Adresse Showroom
                   </h4>
-                  <p className="text-sm text-[#57534E] mt-1 font-medium">
+                  <p className="text-sm text-[#44403C] mt-1 font-medium">
                     {settings.address}
                   </p>
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#5E5953]">
                     {settings.city}
                   </p>
                   <a
@@ -83,20 +83,20 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
 
               {/* Opening Hours */}
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-[#FAF8F5] text-[#9C5432] shrink-0 border border-[#E8E2D8]">
+                <div className="p-3 rounded-lg bg-[#E5E2DC] text-[#9C5432] shrink-0 border border-[#CFCAC0]">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="space-y-2 flex-1">
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1C1917]">
                     Horaires d'Ouverture
                   </h4>
-                  <div className="space-y-2 text-xs text-[#57534E]">
-                    <div className="pb-1.5 border-b border-[#F5F2EB]">
+                  <div className="space-y-2 text-xs text-[#44403C]">
+                    <div className="pb-1.5 border-b border-[#DDD9D2]">
                       <span className="font-mono text-[#1C1917] block">{settings.hoursWeekday}</span>
                     </div>
                     {settings.hoursWeekend && (
                       <div>
-                        <span className="font-mono text-[#78716C] block">{settings.hoursWeekend}</span>
+                        <span className="font-mono text-[#5E5953] block">{settings.hoursWeekend}</span>
                       </div>
                     )}
                   </div>
@@ -104,12 +104,12 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
               </div>
 
               {/* Private Appointment Card */}
-              <div className="p-4 bg-[#FAF8F5] rounded-xl border border-[#E8E2D8] space-y-2">
+              <div className="p-4 bg-[#E5E2DC] rounded-xl border border-[#CFCAC0] space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#1C1917]">
                   <CalendarCheck className="w-4 h-4 text-[#9C5432]" />
                   <span>Visites Privées & Conseil Déco</span>
                 </div>
-                <p className="text-xs text-[#78716C] leading-relaxed">
+                <p className="text-xs text-[#5E5953] leading-relaxed">
                   Vous avez un projet de villa ou d'appartement ? Nos architectes d'intérieur vous reçoivent en tête-à-tête pour vous orienter dans vos sélections.
                 </p>
                 <a
@@ -124,10 +124,10 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
             </div>
 
             {/* Direct Contact Buttons */}
-            <div className="pt-4 border-t border-[#E8E2D8] grid grid-cols-2 gap-3">
+            <div className="pt-4 border-t border-[#CFCAC0] grid grid-cols-2 gap-3">
               <a
                 href={`tel:${settings.phone}`}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#E8E2D8] text-xs font-semibold text-[#1C1917] rounded-lg transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E5E2DC] hover:bg-[#D8D4CC] border border-[#CFCAC0] text-xs font-semibold text-[#1C1917] rounded-lg transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#9C5432]" />
                 <span>Appeler</span>
@@ -150,7 +150,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
           <div className="lg:col-span-7 space-y-6 flex flex-col justify-between">
             
             {/* Showroom Atmosphere Banner */}
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/9] shadow-md border border-[#E8E2D8] group bg-[#1C1917]">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/9] shadow-md border border-[#CFCAC0] group bg-[#1C1917]">
               <img
                 src={(settings.showroomImage || '/assets/images/hero_decor_home_salon_1793732697943.jpg').replace('/src/assets/images/', '/assets/images/')}
                 alt="Showroom Décor Home Béjaïa"
@@ -171,7 +171,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
             </div>
 
             {/* Embedded Google Maps Container */}
-            <div className="bg-white rounded-2xl p-6 border border-[#E8E2D8] shadow-sm space-y-4">
+            <div className="bg-[#EFECE6] rounded-2xl p-6 border border-[#CFCAC0] shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Navigation className="w-4 h-4 text-[#9C5432]" />
@@ -191,7 +191,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
               </div>
 
               {/* Direct Interactive Google Map Iframe */}
-              <div className="relative h-64 sm:h-72 rounded-xl overflow-hidden border border-[#D6CEBE] bg-[#E8E2D8]">
+              <div className="relative h-64 sm:h-72 rounded-xl overflow-hidden border border-[#BDB7AC] bg-[#DDD9D2]">
                 <iframe
                   title="Carte Google Maps Décor Home Béjaïa"
                   src="https://maps.google.com/maps?q=36.748502,5.0489926&hl=fr&z=17&output=embed"
@@ -202,7 +202,7 @@ export const ShowroomSection: React.FC<ShowroomSectionProps> = ({ settings }) =>
               </div>
 
               {/* Social Channels Strip */}
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs text-[#78716C]">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs text-[#5E5953]">
                 <span>Suivez nos arrivages hebdomadaires :</span>
                 <div className="flex items-center gap-4">
                   <a

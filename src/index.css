@@ -4,7 +4,7 @@
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     color: #1c1917;
-    background-color: #faf8f5;
+    background-color: #e5e2dc;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -20,12 +20,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f5f2eb;
+  background: #dcd8d0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6cebe;
+  background: #b8b2a7;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8ad99;
+  background: #9e978b;
 }

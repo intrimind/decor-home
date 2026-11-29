@@ -19,7 +19,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
   )}`;
 
   return (
-    <section id="contact" className="py-16 sm:py-20 bg-[#FAF8F5] scroll-mt-20 border-t border-[#E8E2D8]">
+    <section id="contact" className="py-16 sm:py-20 bg-[#E5E2DC] scroll-mt-20 border-t border-[#CFCAC0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Editorial Section Header */}
@@ -31,7 +31,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1917] font-normal tracking-tight">
             Nous Contacter & Nous Suivre
           </h2>
-          <p className="text-xs sm:text-sm text-[#78716C] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5E5953] leading-relaxed">
             Échangez directement avec notre équipe ou suivez les derniers arrivages du showroom Décor Home à Béjaïa.
           </p>
         </div>
@@ -44,7 +44,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
             href={generalWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 bg-white rounded-2xl border border-[#E8E2D8] hover:border-[#25D366] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
+            className="p-6 bg-[#EFECE6] rounded-2xl border border-[#CFCAC0] hover:border-[#25D366] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
           >
             <div className="flex items-center justify-between">
               <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -58,7 +58,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
               <h3 className="font-serif text-lg text-[#1C1917] font-semibold group-hover:text-[#25D366] transition-colors">
                 WhatsApp Direct
               </h3>
-              <p className="text-xs text-[#78716C] mt-1">
+              <p className="text-xs text-[#5E5953] mt-1">
                 Discutez directement avec notre équipe pour des renseignements ou réserver une pièce.
               </p>
             </div>
@@ -71,13 +71,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
           {/* Phone Call */}
           <a
             href={`tel:${settings.phone}`}
-            className="p-6 bg-white rounded-2xl border border-[#E8E2D8] hover:border-[#9C5432] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
+            className="p-6 bg-[#EFECE6] rounded-2xl border border-[#CFCAC0] hover:border-[#9C5432] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
           >
             <div className="flex items-center justify-between">
               <div className="w-12 h-12 rounded-xl bg-[#9C5432]/10 text-[#9C5432] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Phone className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-semibold text-[#78716C] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#E8E2D8]">
+              <span className="text-[10px] font-semibold text-[#5E5953] bg-[#E5E2DC] px-2 py-0.5 rounded border border-[#CFCAC0]">
                 Ligne directe
               </span>
             </div>
@@ -85,7 +85,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
               <h3 className="font-serif text-lg text-[#1C1917] font-semibold group-hover:text-[#9C5432] transition-colors">
                 Appel Téléphonique
               </h3>
-              <p className="text-xs text-[#78716C] mt-1 font-mono">
+              <p className="text-xs text-[#5E5953] mt-1 font-mono">
                 {settings.phone}
               </p>
             </div>
@@ -100,13 +100,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
             href={settings.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 bg-white rounded-2xl border border-[#E8E2D8] hover:border-[#E1306C] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
+            className="p-6 bg-[#EFECE6] rounded-2xl border border-[#CFCAC0] hover:border-[#E1306C] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
           >
             <div className="flex items-center justify-between">
               <div className="w-12 h-12 rounded-xl bg-[#E1306C]/10 text-[#E1306C] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Instagram className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-semibold text-[#78716C] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#E8E2D8]">
+              <span className="text-[10px] font-semibold text-[#5E5953] bg-[#E5E2DC] px-2 py-0.5 rounded border border-[#CFCAC0]">
                 Inspirations
               </span>
             </div>
@@ -114,7 +114,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
               <h3 className="font-serif text-lg text-[#1C1917] font-semibold group-hover:text-[#E1306C] transition-colors">
                 Instagram Décor
               </h3>
-              <p className="text-xs text-[#78716C] mt-1">
+              <p className="text-xs text-[#5E5953] mt-1">
                 Suivez nos nouveautés, décors en vidéo et contactez-nous en DM.
               </p>
             </div>
@@ -129,13 +129,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
             href={settings.tiktokUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 bg-white rounded-2xl border border-[#E8E2D8] hover:border-[#1C1917] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
+            className="p-6 bg-[#EFECE6] rounded-2xl border border-[#CFCAC0] hover:border-[#1C1917] hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
           >
             <div className="flex items-center justify-between">
               <div className="w-12 h-12 rounded-xl bg-[#1C1917]/10 text-[#1C1917] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <span className="font-bold text-sm tracking-tighter">TikTok</span>
               </div>
-              <span className="text-[10px] font-semibold text-[#78716C] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#E8E2D8]">
+              <span className="text-[10px] font-semibold text-[#5E5953] bg-[#E5E2DC] px-2 py-0.5 rounded border border-[#CFCAC0]">
                 Mises en scène
               </span>
             </div>
@@ -143,7 +143,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
               <h3 className="font-serif text-lg text-[#1C1917] font-semibold group-hover:text-[#1C1917] transition-colors">
                 TikTok Showroom
               </h3>
-              <p className="text-xs text-[#78716C] mt-1">
+              <p className="text-xs text-[#5E5953] mt-1">
                 Visites virtuelles, zooms matières et pièces en mouvement.
               </p>
             </div>
